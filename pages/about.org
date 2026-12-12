@@ -9,7 +9,7 @@
 .. type: text
 #+END_COMMENT
 
-Welcome to my new and shiny blog!
+Welcome to my site!
 
 Here I'll be posting thoughts, stories and ideas from my everyday life as a developer.
 
@@ -20,4 +20,3 @@ Meanwhile checkout my activity on the following sites:
 + [[https://ro.linkedin.com/in/petrurebeja][LinkedIn]]
 + [[https://github.com/RePierre][Github]]
 + [[https://mastodon.social/@RePierre][Mastodon]]
-+ [[https://twitter.com/petrurebeja][Twitter]]
