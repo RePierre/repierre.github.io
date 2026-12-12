@@ -5,25 +5,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rebeja · Variational Autoencoders pe înţelesul meu </title>
-<link href="../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<link href="../../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
 <link rel="stylesheet" href="http://fonts.googleapis.com/css?family=PT+Sans:400,400italic,700|Abril+Fatface">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.1.7/css/fork-awesome.min.css" integrity="sha256-gsmEoJAws/Kd3CjuOQzLie5Q3yshhvmo7YNtBG7aaEY=" crossorigin="anonymous">
 <meta content="#5670d4" name="theme-color">
-<link rel="alternate" type="application/rss+xml" title="RSS" href="../../rss.xml">
-<link rel="canonical" href="https://rebeja.eu/posts/vae-tutorial/">
-<!--[if lt IE 9]><script src="../../assets/js/html5.js"></script><![endif]--><meta name="author" content="Petru Rebeja">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="../../../rss.xml">
+<link rel="canonical" href="https://rebeja.eu/posts/tech/vae-tutorial/">
+<!--[if lt IE 9]><script src="../../../assets/js/html5.js"></script><![endif]--><meta name="author" content="Petru Rebeja">
 </head>
 <body class="">
     <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
     <div class="hsidebar">
         <div class="container sidebar-sticky">
-                <nav id="menu" role="navigation" class="sidebar-nav"><a class="sidebar-nav-item" href="../../index.html" title="Home"><i class="fa fa-home"></i>Home</a>
-            <a class="sidebar-nav-item" href="../../archive.html" title="Archive"><i class="fa fa-folder-open"></i>Archive</a>
-            <a class="sidebar-nav-item" href="../../categories/index.html" title="Tags"><i class="fa fa-tags"></i>Tags</a>
-            <a class="sidebar-nav-item" href="../../pages/welcome/" title="About"><i class="fa fa-user"></i>About</a>
-            <a class="sidebar-nav-item" href="../../tehnologii-web/" title="Teaching"><i class="fa fa-graduation-cap"></i>Teaching</a>
-            <a class="sidebar-nav-item" href="../../pages/en-ro-dictionary-for-ai" title="EN-RO 4 AI"><i class="fa fa-book"></i>EN-RO 4 AI</a>
-            <a class="sidebar-nav-item" href="../../rss.xml" title="RSS"><i class="fa fa-feed"></i>RSS</a>
+                <nav id="menu" role="navigation" class="sidebar-nav"><a class="sidebar-nav-item" href="../../../index.html" title="Home"><i class="fa fa-home"></i>Home</a>
+            <a class="sidebar-nav-item" href="../../../archive.html" title="Archive"><i class="fa fa-folder-open"></i>Archive</a>
+            <a class="sidebar-nav-item" href="../../../categories/index.html" title="Tags"><i class="fa fa-tags"></i>Tags</a>
+            <a class="sidebar-nav-item" href="../../../pages/welcome/" title="About"><i class="fa fa-user"></i>About</a>
+            <a class="sidebar-nav-item" href="../../../tehnologii-web/" title="Teaching"><i class="fa fa-graduation-cap"></i>Teaching</a>
+            <a class="sidebar-nav-item" href="../../../pages/en-ro-dictionary-for-ai" title="EN-RO 4 AI"><i class="fa fa-book"></i>EN-RO 4 AI</a>
+            <a class="sidebar-nav-item" href="../../../rss.xml" title="RSS"><i class="fa fa-feed"></i>RSS</a>
     
     
     </nav><footer id="footer"><span class="copyright">
@@ -46,9 +46,9 @@
     
 
     <div class="e-content entry-content" itemprop="articleBody text">
-    <div id="outline-container-org887e6ae" class="outline-2">
-<h2 id="org887e6ae">Outline</h2>
-<div class="outline-text-2" id="text-org887e6ae">
+    <div id="outline-container-org36e9134" class="outline-2">
+<h2 id="org36e9134">Outline</h2>
+<div class="outline-text-2" id="text-org36e9134">
 <ul class="org-ul">
 <li>The core: latent variables and latent space</li>
 <li>The probabilistic perspective: \(p(l|w) \rightarrow p(z|w) \wedge p(l|z)\)</li>
@@ -56,9 +56,9 @@
 </ul>
 </div>
 </div>
-<div id="outline-container-orgbd7ce9e" class="outline-2">
-<h2 id="orgbd7ce9e">Prolog</h2>
-<div class="outline-text-2" id="text-orgbd7ce9e">
+<div id="outline-container-org0ae8f8b" class="outline-2">
+<h2 id="org0ae8f8b">Prolog</h2>
+<div class="outline-text-2" id="text-org0ae8f8b">
 <p>
 Înainte de a începe discuția despre subiectul propriu-zis al acestui articol vreau să răspund (mai mult pentru mine) la două întrebări:
 </p>
@@ -89,16 +89,16 @@ Așadar, începem cu:
 </p>
 </div>
 </div>
-<div id="outline-container-org9db7b93" class="outline-2">
-<h2 id="org9db7b93">Ce este un <code>Autoencoder</code>?</h2>
-<div class="outline-text-2" id="text-org9db7b93">
+<div id="outline-container-org96b075a" class="outline-2">
+<h2 id="org96b075a">Ce este un <code>Autoencoder</code>?</h2>
+<div class="outline-text-2" id="text-org96b075a">
 <p>
 În linii mari, un <code>autoencoder</code> este o rețea neuronală alcătuită din două parți: <i>codor</i> și <i>decodor</i> (<code>encoder</code> și respectiv <code>decoder</code>), a cărei funcționalitate este să:
 </p>
 <ol class="org-ol">
 <li>primească la intrare un vector \(X \in R^D\)</li>
 <li>îl codifice (<code>encode</code>) într-un vector \(z \in R^K\) unde \(K \ll D\). În termeni matematici, codorul învață o funcție \(g:R^D \rightarrow R^K\)</li>
-<li>decodifice vectorul \(z\) în-un vector \(X'\) cât mai similar posibil cu vectorul original \(X\). Altfel spus, decodorul învață funcția \(f:R^K \rightarrow R^D\) aşa încât \(f(g(X)) \approx X\). <a id="org89c4305"></a>
+<li>decodifice vectorul \(z\) în-un vector \(X'\) cât mai similar posibil cu vectorul original \(X\). Altfel spus, decodorul învață funcția \(f:R^K \rightarrow R^D\) aşa încât \(f(g(X)) \approx X\). <a id="orgececf73"></a>
 </li>
 </ol>
 <p>
@@ -115,7 +115,7 @@ Cu alte cuvinte, <i>cu cât rezultatul \(X'\) este mai diferit de vectorul primi
 
 <p>
 Într-o singură imagine, arhitectura unui <code>autoencoder</code> arată așa:
-<img src="../../images/autoencoder-schema.png" alt="nil"></p>
+<img src="../../../images/autoencoder-schema.png" alt="nil"></p>
 
 <p>
 Am desenat nodul \(z\) cu linie întreruptă pentru că în practică el nu se mai include în model ci se conectează codorul direct la decodor.
@@ -126,9 +126,9 @@ Având această imagine în minte, putem să începem discuția despre subiectul
 </p>
 </div>
 </div>
-<div id="outline-container-orgf5f069c" class="outline-2">
-<h2 id="orgf5f069c">Ce este un <code>Variational Autoencoder</code>?</h2>
-<div class="outline-text-2" id="text-orgf5f069c">
+<div id="outline-container-org3ab005b" class="outline-2">
+<h2 id="org3ab005b">Ce este un <code>Variational Autoencoder</code>?</h2>
+<div class="outline-text-2" id="text-org3ab005b">
 <p>
 Privind de la un nivel înalt, un <code>variational autoencoder</code><sup><a id="fnr.3" class="footref" href="#fn.3" role="doc-backlink">3</a></sup><sup>, </sup><sup><a id="fnr.4" class="footref" href="#fn.4" role="doc-backlink">4</a></sup>, pe numele său mic <code>VAE</code>, are aceeași arhitectură ca un <code>autoencoder</code>. Astfel și într-un <code>VAE</code> regăsim componentele binecunoscute ale unui <code>autoencoder</code>:
 </p>
@@ -186,11 +186,11 @@ Abia văzut din ambele perspective, modelul <code>VAE</code> ni se arată în to
 </p>
 </div>
 </div>
-<div id="outline-container-org1bdc35a" class="outline-2">
-<h2 id="org1bdc35a">
+<div id="outline-container-orgec6b714" class="outline-2">
+<h2 id="orgec6b714">
 <code>VAE</code> din perspectiva <code>Deep Learning</code>
 </h2>
-<div class="outline-text-2" id="text-org1bdc35a">
+<div class="outline-text-2" id="text-orgec6b714">
 <p>
 Din perspectiva învățării automate aprofundate, <code>VAE</code> poate fi asociat cu un autoencoder care a suferit următoarele modificări:
 </p>
@@ -207,10 +207,10 @@ Din perspectiva învățării automate aprofundate, <code>VAE</code> poate fi as
 </ul>
 <p>
 Și cum o imagine face cât o mie de cuvinte, arhitectura de nivel înalt a unui <code>Variational Autoencoder</code> arată așa:
-<a id="org942aa51"></a>
+<a id="org93d65ed"></a>
 </p>
 <p>
-<img src="../../images/vae-schema.png" alt="nil"></p>
+<img src="../../../images/vae-schema.png" alt="nil"></p>
 
 <p>
 Pornind de la diagramele arhitecturale ale celor două modele, începem să identificăm și diferențele, din ce în ce mai evidente dintre un autoencoder clasic și un <code>VAE</code>. Din diagrama de mai sus observăm că, spre deosebire de un autoencoder clasic, un <code>VAE</code> nu învață să identifice direct reprezentarea codificată a lui \(X\) — \(z\). Modelul de fapt învață următoarele:
@@ -227,15 +227,15 @@ Pornind de la diagramele arhitecturale ale celor două modele, începem să iden
 </dd>
 </dl>
 <p>
-Așadar, schema din <a href="#org11e0906">imaginea anterioară</a> este simplificată. Adevărata arhitectură a unui <code>VAE</code> arată astfel:
-  <img src="../../images/vae-schema-complete.png" alt="nil"></p>
+Așadar, schema din <a href="#org8ebb762">imaginea anterioară</a> este simplificată. Adevărata arhitectură a unui <code>VAE</code> arată astfel:
+  <img src="../../../images/vae-schema-complete.png" alt="nil"></p>
 
 <p>
 La fel ca în diagrama pentru <code>autoencoder</code>, reprezentarea latentă \(z\) este desenată cu linie întreruptă deoarece în practică ea nu se regăsește în model.
 </p>
 
 <p>
-Abia această ultimă diagramă, cea cu arhitectura completă, ne oferă imaginea clară a diferențelor dintre un <code>autoencoder</code> clasic și un <code>VAE</code>: în cazul <code>VAE</code> nu mai vorbim de o compunere de funcții cum am văzut în cazul unui <a href="#org89c4305">autoencoder</a>. În principiu vorbim despre două <i>componente diferite</i>: (i) <b>rețeaua de inferență</b> care ne permite să aproximăm parametrii \((\mu, \sigma)\) și (ii) <b>modelul</b> propriu-zis care generează instanțe noi.
+Abia această ultimă diagramă, cea cu arhitectura completă, ne oferă imaginea clară a diferențelor dintre un <code>autoencoder</code> clasic și un <code>VAE</code>: în cazul <code>VAE</code> nu mai vorbim de o compunere de funcții cum am văzut în cazul unui <a href="#orgececf73">autoencoder</a>. În principiu vorbim despre două <i>componente diferite</i>: (i) <b>rețeaua de inferență</b> care ne permite să aproximăm parametrii \((\mu, \sigma)\) și (ii) <b>modelul</b> propriu-zis care generează instanțe noi.
 </p>
 
 <p>
@@ -257,10 +257,10 @@ După cum se observă deja din funcția de cost, am trecut de jumătatea podului
 </p>
 </div>
 </div>
-<div id="outline-container-orgeacba6b" class="outline-2">
-<h2 id="orgeacba6b">
+<div id="outline-container-orgd79fe88" class="outline-2">
+<h2 id="orgd79fe88">
 <code>VAE</code> din perspectiva probabilistică</h2>
-<div class="outline-text-2" id="text-orgeacba6b">
+<div class="outline-text-2" id="text-orgd79fe88">
 <p>
 <b>Rețeaua de inferență</b>
 </p>
@@ -270,11 +270,11 @@ O reţea de inferenţă este o reţea neuronală care permite să identificăm p
 </p>
 </div>
 </div>
-<div id="outline-container-orgb0c60f7" class="outline-2">
-<h2 id="orgb0c60f7">Cum funcționează?</h2>
+<div id="outline-container-org5876161" class="outline-2">
+<h2 id="org5876161">Cum funcționează?</h2>
 </div>
-<div id="outline-container-org5b98cbf" class="outline-2">
-<h2 id="org5b98cbf">O implementare elegantă<sup><a id="fnr.9" class="footref" href="#fn.9" role="doc-backlink">9</a></sup>
+<div id="outline-container-orgf94678e" class="outline-2">
+<h2 id="orgf94678e">O implementare elegantă<sup><a id="fnr.9" class="footref" href="#fn.9" role="doc-backlink">9</a></sup>
 </h2>
 </div>
 <div id="footnotes">
@@ -343,9 +343,9 @@ O reţea de inferenţă este o reţea neuronală care permite să identificăm p
                     <div id="disqus_thread"></div>
         <script>
         var disqus_shortname ="rebeja",
-            disqus_url="https://rebeja.eu/posts/vae-tutorial/",
+            disqus_url="https://rebeja.eu/posts/tech/vae-tutorial/",
         disqus_title="Variational Autoencoders pe \u00een\u0163elesul meu",
-        disqus_identifier="cache/posts/vae-tutorial.html",
+        disqus_identifier="cache/posts/tech/vae-tutorial.html",
         disqus_config = function () {
             this.language = "en";
         };
@@ -363,7 +363,7 @@ O reţea de inferenţă este o reţea neuronală care permite să identificăm p
         MathJax.Hub.Config({tex2jax: {inlineMath: [['$latex ','$'], ['\\(','\\)']]}});
         </script></article><script>var disqus_shortname="rebeja";(function(){var a=document.createElement("script");a.async=true;a.src="https://"+disqus_shortname+".disqus.com/count.js";(document.getElementsByTagName("head")[0]||document.getElementsByTagName("body")[0]).appendChild(a)}());</script>
 </div>
-                <script src="../../assets/js/all-nocdn.js" type="text/javascript"></script><script>
+                <script src="../../../assets/js/all-nocdn.js" type="text/javascript"></script><script>
     baguetteBox.run('div#content', {
         ignoreClass: 'islink',
         captions: function(element) {

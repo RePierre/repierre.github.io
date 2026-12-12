@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html \ prefix="
+" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebeja · Editing remote files over ssh with Emacs and Tramp mode </title>
+<link href="../../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="http://fonts.googleapis.com/css?family=PT+Sans:400,400italic,700|Abril+Fatface">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.1.7/css/fork-awesome.min.css" integrity="sha256-gsmEoJAws/Kd3CjuOQzLie5Q3yshhvmo7YNtBG7aaEY=" crossorigin="anonymous">
+<meta content="#5670d4" name="theme-color">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="../../../rss.xml">
+<link rel="canonical" href="https://rebeja.eu/posts/tech/editing-remote-files-over-ssh-with-emacs-and-tramp-mode/">
+<!--[if lt IE 9]><script src="../../../assets/js/html5.js"></script><![endif]--><meta name="author" content="Petru Rebeja">
+<link rel="prev" href="../using-enums-in-c-sharp/" title="Using enums in C#" type="text/html">
+<link rel="next" href="../use-emacs-sql-mode-to-connect-to-database-on-a-docker-image/" title="Use Emacs sql-mode to connect to database on a Docker image" type="text/html">
+</head>
+<body class="">
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div class="hsidebar">
+        <div class="container sidebar-sticky">
+                <nav id="menu" role="navigation" class="sidebar-nav"><a class="sidebar-nav-item" href="../../../index.html" title="Home"><i class="fa fa-home"></i>Home</a>
+            <a class="sidebar-nav-item" href="../../../archive.html" title="Archive"><i class="fa fa-folder-open"></i>Archive</a>
+            <a class="sidebar-nav-item" href="../../../categories/index.html" title="Tags"><i class="fa fa-tags"></i>Tags</a>
+            <a class="sidebar-nav-item" href="../../../pages/welcome/" title="About"><i class="fa fa-user"></i>About</a>
+            <a class="sidebar-nav-item" href="../../../tehnologii-web/" title="Teaching"><i class="fa fa-graduation-cap"></i>Teaching</a>
+            <a class="sidebar-nav-item" href="../../../pages/en-ro-dictionary-for-ai" title="EN-RO 4 AI"><i class="fa fa-book"></i>EN-RO 4 AI</a>
+            <a class="sidebar-nav-item" href="../../../rss.xml" title="RSS"><i class="fa fa-feed"></i>RSS</a>
+    
+    
+    </nav><footer id="footer"><span class="copyright">
+              Contents © 2026         <a href="mailto:petru.rebeja@gmail.com">Petru Rebeja</a> - Powered by   <a href="https://www.gnu.org/software/emacs/" rel="nofollow">GNU Emacs</a>  &amp;    <a href="https://getnikola.com" rel="nofollow">Nikola</a>         
+            </span>
+            
+            
+        </footer>
+</div>
+    </div>
+    <div class="content container" id="content">
+<article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><h1 class="post-title p-name"><a href="." class="u-url">Editing remote files over ssh with Emacs and Tramp mode</a></h1>
+
+    <p class="dateline">
+      <i class="fa fa-clock-o"></i> <time class="published dt-published" datetime="2017-05-15T00:00:00+02:00" itemprop="datePublished" title="2017-05-15 00:00">2017-05-15 00:00</time>   |   <i class="fa fa-user"></i> 
+         Petru Rebeja
+      
+      
+    </p>
+    
+
+    <div class="e-content entry-content" itemprop="articleBody text">
+    <p>
+In a discussion over a beer, a friend of mine asked whether I know a way to edit remote files over <code>ssh</code>? It was then that I realized that my long time obsession with Emacs is starting to pay off and I gave him the only way I know how to do that: <b>Emacs and <a href="https://www.emacswiki.org/emacs/TrampMode">Tramp Mode</a></b>.
+</p>
+
+<p>
+This is how I do it.
+</p>
+<div id="outline-container-org4940064" class="outline-2">
+<h2 id="org4940064">Setup</h2>
+<div class="outline-text-2" id="text-org4940064">
+<p>
+I use <code>Emacs 25.2</code> on Kubuntu 17.04 and on Windows 10 using <a href="http://cygwin.com/">Cygwin</a> and when working with remote files both systems behave the same.
+</p>
+</div>
+</div>
+<div id="outline-container-org387185b" class="outline-2">
+<h2 id="org387185b">The flow</h2>
+<div class="outline-text-2" id="text-org387185b">
+<ol class="org-ol">
+<li>Configure the remote machine to authenticate you with a key file as specified in this <a href="https://askubuntu.com/a/20921/561980">stackoverflow answer</a>
+</li>
+<li>Start Emacs</li>
+</ol>
+<p>
+To open the remote file for editing invoke the <code>find-file</code> command either using <code>C-x C-f</code> (<code>C = Ctrl</code>) or with <code>M-x find-file</code> (<code>M=Alt</code>) and at the file prompt specify the path in the following format:
+</p>
+<div class="highlight"><pre><span></span><span class="w">  </span>/ssh:user@ip<span class="o">[</span>:port<span class="o">]</span>:path/to/file
+</pre></div>
+</div>
+</div>
+<div id="outline-container-org999c4f7" class="outline-2">
+<h2 id="org999c4f7">An example</h2>
+<div class="outline-text-2" id="text-org999c4f7">
+<p>
+To exemplify let's consider the following scenario: I have a virtual machine with the IP <code>192.168.13.13</code> to which I can connect remotely with <code>ssh</code> using the username <code>petru</code> and the default public key (<b>~/.ssh/id<sub>rsa.pub</sub></b>). On that machine I want to edit the file <code>/home/petru/src/debugutils.py</code>.
+</p>
+
+<p>
+To do so, I open the file as usually in Emacs using <code>C-x C-f</code> and at the prompt (the minibuffer) I enter the following:
+</p>
+<div class="highlight"><pre><span></span><span class="w">  </span>/ssh:petru@192.168.13.13:/home/petru/src/debugutils.py
+</pre></div>
+<p>
+and press <code>&lt;Enter&gt;</code>.
+</p>
+</div>
+</div>
+    </div>
+    <aside class="postpromonav"><nav><p itemprop="keywords" class="tags">
+            <span class="tag"><a class="p-category" href="../../../categories/emacs/" rel="tag">Emacs</a></span>
+            <span class="tag"><a class="p-category" href="../../../categories/remote-files/" rel="tag">remote files</a></span>
+            <span class="tag"><a class="p-category" href="../../../categories/ssh/" rel="tag">ssh</a></span>
+            <span class="tag"><a class="p-category" href="../../../categories/tramp/" rel="tag">tramp</a></span>
+      </p>
+
+            <div class="pager hidden-print pagination">
+
+            <span class="previous pagination-item older">
+                <a href="../using-enums-in-c-sharp/" rel="prev" title="Using enums in C#">
+                Previous post
+                </a>
+            </span>
+
+
+            <span class="next pagination-item newer">
+                <a href="../use-emacs-sql-mode-to-connect-to-database-on-a-docker-image/" rel="next" title="Use Emacs sql-mode to connect to database on a Docker image">
+Next post
+              </a>
+            </span>
+
+        </div>
+
+    </nav></aside><section class="comments hidden-print"><h2>Comments</h2>
+                    <div id="disqus_thread"></div>
+        <script>
+        var disqus_shortname ="rebeja",
+            disqus_url="https://rebeja.eu/posts/tech/editing-remote-files-over-ssh-with-emacs-and-tramp-mode/",
+        disqus_title="Editing remote files over ssh with Emacs and Tramp mode",
+        disqus_identifier="cache/posts/tech/editing-remote-files-over-ssh-with-emacs-and-tramp-mode.html",
+        disqus_config = function () {
+            this.language = "en";
+        };
+        (function() {
+            var dsq = document.createElement('script'); dsq.async = true;
+            dsq.src = 'https://' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        })();
+    </script><noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a>
+</noscript>
+    <a href="https://disqus.com" class="dsq-brlink" rel="nofollow">Comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+        </section></article><script>var disqus_shortname="rebeja";(function(){var a=document.createElement("script");a.async=true;a.src="https://"+disqus_shortname+".disqus.com/count.js";(document.getElementsByTagName("head")[0]||document.getElementsByTagName("body")[0]).appendChild(a)}());</script>
+</div>
+                <script src="../../../assets/js/all-nocdn.js" type="text/javascript"></script><script>
+    baguetteBox.run('div#content', {
+        ignoreClass: 'islink',
+        captions: function(element) {
+            return element.getElementsByTagName('img')[0].alt;
+    }});
+    </script>
+</body>
+</html>

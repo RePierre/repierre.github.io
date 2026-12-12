@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html \ prefix="
+" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebeja · Building a Python IDE with Emacs and Docker </title>
+<link href="../../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="http://fonts.googleapis.com/css?family=PT+Sans:400,400italic,700|Abril+Fatface">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.1.7/css/fork-awesome.min.css" integrity="sha256-gsmEoJAws/Kd3CjuOQzLie5Q3yshhvmo7YNtBG7aaEY=" crossorigin="anonymous">
+<meta content="#5670d4" name="theme-color">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="../../../rss.xml">
+<link rel="canonical" href="https://rebeja.eu/posts/tech/python-ide-with-emacs-and-docker/">
+<!--[if lt IE 9]><script src="../../../assets/js/html5.js"></script><![endif]--><meta name="author" content="Petru Rebeja">
+<link rel="prev" href="../declutter-the-way-of-working/" title="Declutter the way of working" type="text/html">
+<link rel="next" href="../separate-tools-from-domain/" title="Keep the tools separate from the domain of your application" type="text/html">
+</head>
+<body class="">
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div class="hsidebar">
+        <div class="container sidebar-sticky">
+                <nav id="menu" role="navigation" class="sidebar-nav"><a class="sidebar-nav-item" href="../../../index.html" title="Home"><i class="fa fa-home"></i>Home</a>
+            <a class="sidebar-nav-item" href="../../../archive.html" title="Archive"><i class="fa fa-folder-open"></i>Archive</a>
+            <a class="sidebar-nav-item" href="../../../categories/index.html" title="Tags"><i class="fa fa-tags"></i>Tags</a>
+            <a class="sidebar-nav-item" href="../../../pages/welcome/" title="About"><i class="fa fa-user"></i>About</a>
+            <a class="sidebar-nav-item" href="../../../tehnologii-web/" title="Teaching"><i class="fa fa-graduation-cap"></i>Teaching</a>
+            <a class="sidebar-nav-item" href="../../../pages/en-ro-dictionary-for-ai" title="EN-RO 4 AI"><i class="fa fa-book"></i>EN-RO 4 AI</a>
+            <a class="sidebar-nav-item" href="../../../rss.xml" title="RSS"><i class="fa fa-feed"></i>RSS</a>
+    
+    
+    </nav><footer id="footer"><span class="copyright">
+              Contents © 2026         <a href="mailto:petru.rebeja@gmail.com">Petru Rebeja</a> - Powered by   <a href="https://www.gnu.org/software/emacs/" rel="nofollow">GNU Emacs</a>  &amp;    <a href="https://getnikola.com" rel="nofollow">Nikola</a>         
+            </span>
+            
+            
+        </footer>
+</div>
+    </div>
+    <div class="content container" id="content">
+<article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><h1 class="post-title p-name"><a href="." class="u-url">Building a Python IDE with Emacs and Docker</a></h1>
+
+    <p class="dateline">
+      <i class="fa fa-clock-o"></i> <time class="published dt-published" datetime="2020-03-03T07:19:45+02:00" itemprop="datePublished" title="2020-03-03 07:19">2020-03-03 07:19</time>   |   <i class="fa fa-user"></i> 
+         Petru Rebeja
+      
+      
+    </p>
+    
+
+    <div class="e-content entry-content" itemprop="articleBody text">
+    <div id="outline-container-orged5d0ab" class="outline-2">
+<h2 id="orged5d0ab">Prologue</h2>
+<div class="outline-text-2" id="text-orged5d0ab">
+<p>
+I am a fan of <a href="https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux"><code>Windows Subsystem for Linux</code></a>. It brings the power of Linux command-line tools to Windows which is something a developer cannot dislike but that isn't the main reason I'm fond of it. I like it because it allows me to run Emacs (albeit in console mode) at its full potential.
+</p>
+
+<p>
+As a side-note, on my personal laptop I use Emacs on Ubuntu whereas on the work laptop I use Emacs from Cygwin. And although Cygwin does a great job in providing the powerful Linux tools on Windows, some of them are really slow compared to the native ones. An example of such a tool is <code>git</code>. I heavily use <a href="https://magit.vc/manual/magit"><code>Magit</code></a> for a lot of my projects but working with it in Emacs on Cygwin is a real pain. Waiting for a simple operation to finish knowing that the same operation completes instantly on Linux is exhausting. Thus, in order to avoid such unpleasant experience whenever I would need to use Magit I would use it from Emacs in <code>Ubuntu Bash on Windows</code>.
+</p>
+
+<p>
+Furthermore, I use <code>Ubuntu Bash on Windows</code> to work on my Python projects simply because I can do everything from within Emacs there — from editing input files in <code>csv-mode</code>, to writing code using <code>elpy</code> with <code>jedi</code> and pushing the code to a GitHub repo using <code>magit</code>.
+</p>
+
+<p>
+All was good until an update for Windows <a href="https://github.com/microsoft/terminal/issues/210">messed up the console output on <code>WSL</code></a> which rendered both my Python setup and Emacs unusable. And if that wasn't bad enough, I got affected by this issue before a very important deadline for one of the Python projects.
+</p>
+
+<p>
+Faced with the fact that there nothing I could do at that moment to fix the console output and in desperate need for a solution, I asked myself:
+</p>
+<blockquote>
+<p>
+Can't I create the same setup as in <code>WSL</code> using <code>Docker</code>?
+</p>
+</blockquote>
+<p>
+The answer is <b>Yes</b>. If you want to see only the final <code>Dockerfile</code>, head directly to the <a href="#tldr"><b>TL;DR</b></a> section. Otherwise, please read along. In any case — thanks for reading!
+</p>
+</div>
+</div>
+<div id="outline-container-org2f0e213" class="outline-2">
+<h2 id="org2f0e213">How</h2>
+<div class="outline-text-2" id="text-org2f0e213">
+<p>
+Since I already have been using Emacs as a Python IDE in Ubuntu Bash, replicating this setup in Docker would imply:
+</p>
+<ol class="org-ol">
+<li>Providing remote access via <code>ssh</code> to the container and</li>
+<li>Installing the same packages for both the OS and Emacs.</li>
+</ol>
+<p>
+I already knew more or less how to do the later (or so I thought) so obviously I started with the former: ssh access to a Docker container.
+</p>
+
+<p>
+Luckily, Docker already has an <a href="https://docs.docker.com/engine/examples/running_ssh_service/">example of running <code>ssh</code> service</a> so I started with the Dockerfile provided there. I copied the instructions into a local Dockerfile, built the image and ran the container. But when I tried to connect to the container I ran into the first issue addressed in this post:
+</p>
+</div>
+</div>
+<div id="outline-container-orgffbe8c8" class="outline-2">
+<h2 id="orgffbe8c8">Issue #1: SSHD refuses connection</h2>
+<div class="outline-text-2" id="text-orgffbe8c8">
+<p>
+This one was easy — there's a typo in the example provided by Docker. I figured it out after inspecting the contents of <code>sshd_config</code> file.
+</p>
+
+<p>
+After a while I noticed that the line containing <code>PermitRootlogin</code> was commented-out and thus <code>sed</code> wasn't able to match the pattern and failed to replace the permission.
+</p>
+
+<p>
+Since I was connecting as <code>root</code> the <code>sshd</code> refused connection.
+</p>
+
+<p>
+The fix for this is to include the <code>#</code> in the call to <code>sed</code> as below:
+</p>
+<div class="highlight"><pre><span></span><span class="w">  </span>RUN<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/#PermitRootLogin prohibit-password/PermitRootLogin yes/'</span><span class="w"> </span>/etc/ssh/sshd_config
+</pre></div>
+
+<p>
+Having done the change, I rebuilt the image and started the container. As the tutorial mentioned, I ran in console <code>docker port &lt;container-name&gt; 22</code>. This command gave me the port on which to connect so I ran <code>ssh root@localhost -p &lt;port&gt;</code>.
+</p>
+
+<p>
+Success.
+</p>
+
+<p>
+Even though the <code>sshd</code> was running and accepting connections, the fact that the root password was hard-coded in plain text <i>really</i> bothered me so I made a small tweak to the <code>Dockerfile</code>:
+</p>
+<div class="highlight"><pre><span></span><span class="w">  </span>ARG<span class="w"> </span>password
+
+<span class="w">  </span>RUN<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"root:</span><span class="si">${</span><span class="nv">password</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>chpasswd
+</pre></div>
+<p>
+What this does is it declares a variable <code>password</code> whose value is supplied when building the image like this:
+</p>
+<div class="highlight"><pre><span></span><span class="w">  </span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>&lt;image-tag&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">             </span>--build-arg<span class="w"> </span><span class="nv">password</span><span class="o">=</span>&lt;your-password-here&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">             </span>.
+</pre></div>
+<p>
+This way, the root password isn't stored in clear text and in plain-sight anymore. Now I was ready to move to the next step.
+</p>
+</div>
+</div>
+<div id="outline-container-org8be8d06" class="outline-2">
+<h2 id="org8be8d06">Issue #2: Activating virtual environment inside container</h2>
+<div class="outline-text-2" id="text-org8be8d06">
+<p>
+The second item of my quest was to setup and activate a Python virtual environment. This environment will be used to install all the dependencies required for the project I'm working on.
+</p>
+
+<p>
+Also, this environment will be used by Emacs and <code>elpy</code> to provide the features of an IDE.
+</p>
+
+<p>
+A this point I asked myself: do I actually need a virtual environment? The Ubuntu Docker image comes with Python preinstalled so why not install the dependencies system-wide? After all, Docker containers and images are somewhat disposable — I can always recreate the image and start a new container for another project.
+</p>
+
+<p>
+I decided I <i>need</i> a virtual environment because otherwise things would get messy and I like well organized stuff.
+</p>
+
+<p>
+So I started looking out how to setup and activate a virtual environment inside a Docker container. And by looking up I mean googling it or, in my case — googling it with Bing.
+</p>
+
+<p>
+I got lucky since one of the first results was the article that led to my solution: <a href="https://pythonspeed.com/articles/activate-virtualenv-dockerfile/">Elegantly activating a virtualenv in a Dockerfile</a>. It has a great explanation of what needs to be done and what's going under the hood when activating a virtual environment.
+</p>
+
+<p>
+The changes pertaining to my config are the following:
+</p>
+<div class="highlight"><pre><span></span><span class="w">  </span>ENV<span class="w"> </span><span class="nv">VIRTUAL_ENV</span><span class="o">=</span>/opt/venv
+<span class="w">  </span>RUN<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>virtualenv<span class="w"> </span>--python<span class="o">=</span>/usr/bin/python3<span class="w"> </span><span class="nv">$VIRTUAL_ENV</span>
+<span class="w">  </span>ENV<span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$VIRTUAL_ENV</span><span class="s2">/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+<span class="w">  </span>RUN<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip<span class="w"> </span>setuptools<span class="w"> </span>wheel<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">          </span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>tensorflow<span class="w"> </span>scikit-learn<span class="w"> </span>gensim<span class="w"> </span>matplotlib<span class="w"> </span>pyyaml<span class="w"> </span>matplotlib-venn<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">          </span>pip<span class="w"> </span>install<span class="w"> </span>elpy<span class="w"> </span>jedi<span class="w"> </span>rope<span class="w"> </span>yapf<span class="w"> </span>importmagic<span class="w"> </span>flake8<span class="w"> </span>autopep8<span class="w"> </span>black
+</pre></div>
+
+<p>
+As described in the article linked above, activating a Python virtual environment in its essence is just setting some environment variables.
+</p>
+
+<p>
+What the solution above does is to define where the virtual environment will be created and store it into the <code>VIRTUAL_ENV</code> variable. Next, create the environment at the specified path using <code>python3 -m virtualenv $VIRTUAL_ENV</code>. The <code>--python=/usr/bin/python3</code> argument just makes sure that the python interpreter to use is indeed <code>python3</code>.
+</p>
+
+<p>
+Activating the virtual environment means just prepending its <code>bin</code> directory to the <code>PATH</code> variable: <code>ENV PATH="$VIRTUAL_ENV/bin:$PATH"</code>.
+</p>
+
+<p>
+Afterwards, just install the required packages as usual.
+</p>
+</div>
+</div>
+<div id="outline-container-orgf324757" class="outline-2">
+<h2 id="orgf324757">Issue #3: Emacs monolithic configuration file</h2>
+<div class="outline-text-2" id="text-orgf324757">
+<p>
+After setting up and activating the virtual environment, I needed to configure Emacs for python development to start working.
+</p>
+
+<p>
+Luckily, I have my Emacs (semi-literate) config script in a <a href="https://github.com/repierre/.emacs.d">GitHub repository</a> and all I need to do is jut clone the repo locally and everything should work. Or so I thought.
+</p>
+
+<p>
+I cloned the repository containing my config, which at that time was just a single file <code>emacs-init.org</code> bootstrapped by <code>init.el</code>, logged into the container and started Emacs.
+</p>
+
+<p>
+After waiting for all the packages to install I was greeted by a plethora of errors and warnings: some packages were failing to install due to being incompatible with the Emacs version installed in the container, some weren't properly configured to run in console and so on and so forth.
+</p>
+
+<p>
+Not willing to spend a lot of time on this (I had a deadline after all) I decided to take a shortcut: why don't I just split the configuration file such that I would be able to only activate packages related to Python development? After all, the sole purpose of this image is to have a setup where I can do some Python development the way I'm used to. Fortunately, this proved to be a good decision.
+</p>
+
+<p>
+So I split my <code>emacs-init.org</code> file into four files: one file for tweaks and packages that I want to have everywhere, one file for <code>org-mode</code> related stuff, one file for Python development and lastly one file for tweaks and packages that I would like when I'm using Emacs GUI. The <code>init.el</code> file looked like this:
+</p>
+<div class="highlight"><pre><span></span><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="ss">'package</span><span class="p">)</span>
+
+<span class="p">(</span><span class="nf">package-initialize</span><span class="p">)</span>
+
+<span class="p">(</span><span class="nf">org-babel-load-file</span><span class="w"> </span><span class="p">(</span><span class="nf">expand-file-name</span><span class="w"> </span><span class="s">"~/.emacs.d/common-config.org"</span><span class="p">))</span>
+<span class="p">(</span><span class="nf">org-babel-load-file</span><span class="w"> </span><span class="p">(</span><span class="nf">expand-file-name</span><span class="w"> </span><span class="s">"~/.emacs.d/python-config.org"</span><span class="p">))</span>
+<span class="p">(</span><span class="nf">org-babel-load-file</span><span class="w"> </span><span class="p">(</span><span class="nf">expand-file-name</span><span class="w"> </span><span class="s">"~/.emacs.d/org-config.org"</span><span class="p">))</span>
+<span class="p">(</span><span class="nf">org-babel-load-file</span><span class="w"> </span><span class="p">(</span><span class="nf">expand-file-name</span><span class="w"> </span><span class="s">"~/.emacs.d/emacs-init.org"</span><span class="p">))</span>
+</pre></div>
+
+<p>
+Now I can use <code>sed</code> on the <code>init.el</code> file to delete the lines that were loading troublesome packages:
+</p>
+<div class="highlight"><pre><span></span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'/^.*emacs-init.*$/d'</span><span class="w"> </span>./.emacs.d/init.el<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'/^.*org-config.*$/d'</span><span class="w"> </span>./.emacs.d/init.el
+</pre></div>
+
+<p>
+After starting a container from the new image I started getting some odd errors about failing to verify package signature. Again, googling the error message with Bing got me a quick-fix: <a href="https://emacs.stackexchange.com/a/53142/14110"><code>(setq package-check-signature nil)</code></a>. This fix is actually a security risk but since it would be applied to an isolated environment I didn't bother looking for a better way.
+</p>
+
+<p>
+However, another problem arose — how can I apply this fix without committing it to the GitHub repository?
+</p>
+
+<p>
+Looking back at how I used <code>sed</code> to remove some lines from <code>init.el</code> file one of the first ideas that popped into my head was to replace an empty line from <code>init.el</code> with the quick-fix, but after giving it some more thought I decided to use a more general solution that involves a little bit of (over) engineering.
+</p>
+
+<p>
+Since I'm interested in altering Emacs behavior before installing packages it would be good to have a way to inject more Lisp code than a single line. Furthermore, in cases where such code consists of multiple lines I could just add it using Dockers' <code>ADD</code> command instead of turning into a maintenance nightmare with multiple <code>sed</code> calls.
+</p>
+
+<p>
+Don't get me wrong: <code>sed</code> is great but I prefer to have large chunks of code in a separate file without the added complexity of them being intertwined with <code>sed</code> calls.
+</p>
+
+<p>
+The solution to this problem is quite simple: before loading configuration files, check if a specific file exists; in my case it would be <code>config.el</code> (not a descriptive name, I know) located in <code>.emacs.d</code> directory. If file exists load it. Afterwards load the known configuration files. And since we're doing this, why not do the same for after loading the known configuration files?
+</p>
+
+<p>
+Thus, the resulting <code>init.el</code> looks like this (I promise to fix those names sometimes):
+</p>
+<div class="highlight"><pre><span></span><span class="w">  </span><span class="p">(</span><span class="nf">require</span><span class="w"> </span><span class="ss">'package</span><span class="p">)</span>
+
+<span class="w">  </span><span class="p">(</span><span class="nf">package-initialize</span><span class="p">)</span>
+
+<span class="w">  </span><span class="p">(</span><span class="k">let</span><span class="w"> </span><span class="p">((</span><span class="nf">file-name</span><span class="w"> </span><span class="p">(</span><span class="nf">expand-file-name</span><span class="w"> </span><span class="s">"config.el"</span><span class="w"> </span><span class="nv">user-emacs-directory</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nf">file-exists-p</span><span class="w"> </span><span class="nv">file-name</span><span class="p">)</span>
+<span class="w">            </span><span class="p">(</span><span class="nf">load-file</span><span class="w"> </span><span class="nv">file-name</span><span class="p">)))</span>
+
+<span class="w">  </span><span class="p">(</span><span class="nf">org-babel-load-file</span><span class="w"> </span><span class="p">(</span><span class="nf">expand-file-name</span><span class="w"> </span><span class="s">"~/.emacs.d/common-config.org"</span><span class="p">))</span>
+<span class="w">  </span><span class="p">(</span><span class="nf">org-babel-load-file</span><span class="w"> </span><span class="p">(</span><span class="nf">expand-file-name</span><span class="w"> </span><span class="s">"~/.emacs.d/python-config.org"</span><span class="p">))</span>
+<span class="w">  </span><span class="p">(</span><span class="nf">org-babel-load-file</span><span class="w"> </span><span class="p">(</span><span class="nf">expand-file-name</span><span class="w"> </span><span class="s">"~/.emacs.d/org-config.org"</span><span class="p">))</span>
+<span class="w">  </span><span class="p">(</span><span class="nf">org-babel-load-file</span><span class="w"> </span><span class="p">(</span><span class="nf">expand-file-name</span><span class="w"> </span><span class="s">"~/.emacs.d/emacs-init.org"</span><span class="p">))</span>
+
+<span class="w">  </span><span class="p">(</span><span class="k">let</span><span class="w"> </span><span class="p">((</span><span class="nf">file-name</span><span class="w"> </span><span class="p">(</span><span class="nf">expand-file-name</span><span class="w"> </span><span class="s">"after-init.el"</span><span class="w"> </span><span class="nv">user-emacs-directory</span><span class="p">)))</span>
+<span class="w">    </span><span class="p">(</span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nf">file-exists-p</span><span class="w"> </span><span class="nv">file-name</span><span class="p">)</span>
+<span class="w">            </span><span class="p">(</span><span class="nf">load-file</span><span class="w"> </span><span class="nv">file-name</span><span class="p">)))</span>
+</pre></div>
+
+<p>
+Now I just need to create the file and apply the fix:
+</p>
+<div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">"(setq package-check-signature nil)"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>./.emacs.d/config.el
+</pre></div>
+<p>
+And since I can run custom code after loading the known configuration files I can set <code>elpy-rpc-virtualenv-path</code> variable in the same way:
+</p>
+<div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s2">"(setq elpy-rpc-virtualenv-path \"</span><span class="nv">$VIRTUAL_ENV</span><span class="s2">\")"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>./.emacs.d/after-init.el
+</pre></div>
+
+<p>
+The Dockerfile code for this section is below:
+</p>
+<div class="highlight"><pre><span></span>RUN cd /root/ &amp;&amp; \
+    git clone https://github.com/RePierre/.emacs.d.git .emacs.d &amp;&amp; \
+    echo "(setq package-check-signature nil)" &gt;&gt; ./.emacs.d/config.el &amp;&amp; \
+    sed -i '/^.*emacs-init.*$/d' ./.emacs.d/init.el &amp;&amp; \
+    sed -i 's/(shell . t)/(sh . t)/' ./.emacs.d/common-config.org &amp;&amp; \
+    sed -i '/^.*org-config.*$/d' ./.emacs.d/init.el &amp;&amp; \
+    sed -i 's/\:defer\ t//' ./.emacs.d/python-config.org &amp;&amp; \
+    echo "(setq elpy-rpc-virtualenv-path \"$VIRTUAL_ENV\")" &gt;&gt; ./.emacs.d/after-init.el
+</pre></div>
+<p>
+It does one more thing not mentioned previously: a <code>sed</code> call to remove lazy loading of packages from <code>python-config.org</code> file.
+</p>
+</div>
+</div>
+<div id="outline-container-org019d5b4" class="outline-2">
+<h2 id="org019d5b4">Issue #4: Using SSH keys to connect to GitHub</h2>
+<div class="outline-text-2" id="text-org019d5b4">
+<p>
+Now that I have Emacs running on Ubuntu (albeit terminal only) I can enjoy a smooth workflow without having to wait too much for Magit or other application that took forever on Cygwin to finish.
+</p>
+
+<p>
+But there's an issue. I mount the repository I'm working on as a separate volume in the Docker container which allows <code>Magit</code> to read all required info (like user name etc.) directly from the repository. However, I cannot push changes to GitHub because I'm not authorized.
+</p>
+
+<p>
+To authorize the current container to push to GitHub I need to generate a pair of keys for the SSH authentication on GitHub. But this can become, again, a maintenance chore: for each new container I need to create the keys, add them to my GitHub account and <b>remember to delete them when I'm finished with the container</b>.
+</p>
+
+<p>
+Instead of generating new keys each time, I decided to reuse the keys I already added to my GitHub account; the image I'm building will not leave my computer so there's no risk of someone getting ahold of my keys.
+</p>
+
+<p>
+I found how to do so easily: there's a StackOverflow <a href="https://stackoverflow.com/a/42125241/844006">answer</a> for that. Summing it up is that you need to declare two build arguments that will hold the values for the private and public keys and write the values to their respective files. Of course, this implies creating the proper directories and assigning proper rights to the files. As an added bonus, the <a href="https://stackoverflow.com/a/42125241/844006">answer</a> shows a way to add GitHub to the known hosts.  This is how it looks in the Dockerfile:
+</p>
+<div class="highlight"><pre><span></span><span class="w">  </span>ARG<span class="w"> </span>ssh_prv_key
+<span class="w">  </span>ARG<span class="w"> </span>ssh_pub_key
+
+<span class="w">  </span>RUN<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/root/.ssh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">          </span>chmod<span class="w"> </span><span class="m">0700</span><span class="w"> </span>/root/.ssh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">          </span>ssh-keyscan<span class="w"> </span>github.com<span class="w"> </span>&gt;<span class="w"> </span>/root/.ssh/known_hosts
+</pre></div>
+
+<p>
+To provide the values for the keys use <code>--build-arg</code> parameter when building your image like this:
+</p>
+<div class="highlight"><pre><span></span><span class="w">  </span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>&lt;image-tag&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">             </span>--build-arg<span class="w"> </span><span class="nv">ssh_prv_key</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>~/.ssh/id_rsa<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">             </span>--build-arg<span class="w"> </span><span class="nv">ssh_pub_key</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>~/.ssh/id_rsa.pub<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">             </span>.
+</pre></div>
+</div>
+</div>
+<div id="outline-container-org0163fda" class="outline-2">
+<h2 id="org0163fda">Issue #5: Install Emacs packages once and done</h2>
+<div class="outline-text-2" id="text-org0163fda">
+<p>
+After another build of the Docker image I started a container from it, logged in via ssh into the container, started Emacs and noticed yet another issue.
+</p>
+
+<p>
+The problem was that at each start of the container I had to wait for Emacs to download and install all the packages from the configuration files which, as you can guess may take a while.
+</p>
+
+<p>
+Since looking-up the answer on the Web did not return any meaningful results I started refining my question to the point where I came-up with the answer. Basically, when after several failed attempts I started typing in the search bar <code>how to load Emacs packages in background</code> I remembered reading somewhere that Emacs can be used in a client-server setup where the server runs in background.
+</p>
+
+<p>
+This is a feature of Emacs called <a href="https://www.emacswiki.org/emacs/EmacsAsDaemon">daemon mode</a>. I have never used it myself but went on a whim and decided to try it just to see what would happen.
+</p>
+
+<p>
+So I changed my <code>Dockerfile</code> to start Emacs as a daemon:
+</p>
+<div class="highlight"><pre><span></span><span class="w">  </span>RUN<span class="w"> </span>emacs<span class="w"> </span>--daemon
+</pre></div>
+<p>
+And to my great surprise, when rebuilding the image I saw the output of Emacs packages being downloaded and installed.
+</p>
+</div>
+</div>
+<div id="outline-container-org362a696" class="outline-2">
+<h2 id="org362a696">Issue #6: Terminal colors</h2>
+<div class="outline-text-2" id="text-org362a696">
+<p>
+Being confident that everything should work now (it's the same setup I had on <code>WSL</code>) I started a new container to which I mounted the GitHub repo as a volume and got cracking.
+</p>
+
+<p>
+Everything went swell until I decided to commit the changes and invoked <code>magit-status</code>. Then I got a real eyesore: the colors of the text in the status buffer were making it really hard to understand what changed and where.
+</p>
+
+<p>
+At this point I just rage-quit and started looking for an answer. Fortunately, the right <a href="https://stackoverflow.com/a/64585/844006">StackOverflow answer</a> popped up quickly and I applied the fix which just sets the <code>TERM</code> environment variable:
+</p>
+<div class="highlight"><pre><span></span><span class="w">  </span>ENV<span class="w"> </span><span class="nv">TERM</span><span class="o">=</span>xterm-256color
+</pre></div>
+
+<p>
+And only after this, I was able to fully benefit from having the Python IDE I'm used to on a native platform.
+</p>
+</div>
+</div>
+<div id="outline-container-tldr" class="outline-2">
+<h2 id="tldr">TL;DR</h2>
+<div class="outline-text-2" id="text-tldr">
+<p>
+The full Dockerfile described in this post is below:
+</p>
+<div class="highlight"><pre><span></span>FROM<span class="w"> </span>ubuntu:18.04
+
+RUN<span class="w"> </span>apt-get<span class="w"> </span>update<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>apt-get<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>--no-install-recommends<span class="w"> </span>openssh-server<span class="w"> </span>tmux<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>emacs<span class="w"> </span>emacs-goodies.el<span class="w"> </span>curl<span class="w"> </span>git<span class="w"> </span><span class="se">\</span>
+<span class="w">              </span>python3<span class="w"> </span>python3-pip<span class="w"> </span>python3-virtualenv<span class="w"> </span>python3-dev<span class="w"> </span>build-essential
+
+ARG<span class="w"> </span>password
+
+RUN<span class="w"> </span>mkdir<span class="w"> </span>/var/run/sshd
+RUN<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"root:</span><span class="si">${</span><span class="nv">password</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>chpasswd
+RUN<span class="w"> </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/#PermitRootLogin prohibit-password/PermitRootLogin yes/'</span><span class="w"> </span>/etc/ssh/sshd_config
+
+<span class="c1"># SSH login fix. Otherwise user is kicked off after login</span>
+RUN<span class="w"> </span>sed<span class="w"> </span><span class="s1">'s@session\s*required\s*pam_loginuid.so@session optional pam_loginuid.so@g'</span><span class="w"> </span>-i<span class="w"> </span>/etc/pam.d/sshd
+
+ENV<span class="w"> </span>NOTVISIBLE<span class="w"> </span><span class="s2">"in users profile"</span>
+RUN<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"export VISIBLE=now"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>/etc/profile
+
+<span class="c1"># From https://pythonspeed.com/articles/activate-virtualenv-dockerfile/</span>
+ENV<span class="w"> </span><span class="nv">VIRTUAL_ENV</span><span class="o">=</span>/opt/venv
+RUN<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>virtualenv<span class="w"> </span>--python<span class="o">=</span>/usr/bin/python3<span class="w"> </span><span class="nv">$VIRTUAL_ENV</span>
+ENV<span class="w"> </span><span class="nv">PATH</span><span class="o">=</span><span class="s2">"</span><span class="nv">$VIRTUAL_ENV</span><span class="s2">/bin:</span><span class="nv">$PATH</span><span class="s2">"</span>
+RUN<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip<span class="w"> </span>setuptools<span class="w"> </span>wheel<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>pip<span class="w"> </span>install<span class="w"> </span>numpy<span class="w"> </span>tensorflow<span class="w"> </span>scikit-learn<span class="w"> </span>gensim<span class="w"> </span>matplotlib<span class="w"> </span>pyyaml<span class="w"> </span>matplotlib-venn<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>pip<span class="w"> </span>install<span class="w"> </span>elpy<span class="w"> </span>jedi<span class="w"> </span>rope<span class="w"> </span>yapf<span class="w"> </span>importmagic<span class="w"> </span>flake8<span class="w"> </span>autopep8<span class="w"> </span>black
+
+RUN<span class="w"> </span><span class="nb">cd</span><span class="w"> </span>/root/<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/RePierre/.emacs.d.git<span class="w"> </span>.emacs.d<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"(setq package-check-signature nil)"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>./.emacs.d/config.el<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'/^.*emacs-init.*$/d'</span><span class="w"> </span>./.emacs.d/init.el<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/(shell . t)/(sh . t)/'</span><span class="w"> </span>./.emacs.d/common-config.org<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'/^.*org-config.*$/d'</span><span class="w"> </span>./.emacs.d/init.el<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>sed<span class="w"> </span>-i<span class="w"> </span><span class="s1">'s/\:defer\ t//'</span><span class="w"> </span>./.emacs.d/python-config.org<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"(setq elpy-rpc-virtualenv-path \"</span><span class="nv">$VIRTUAL_ENV</span><span class="s2">\")"</span><span class="w"> </span>&gt;&gt;<span class="w"> </span>./.emacs.d/after-init.el
+
+<span class="c1"># From https://stackoverflow.com/a/42125241/844006</span>
+ARG<span class="w"> </span>ssh_prv_key
+ARG<span class="w"> </span>ssh_pub_key
+<span class="c1"># Authorize SSH Host</span>
+RUN<span class="w"> </span>mkdir<span class="w"> </span>-p<span class="w"> </span>/root/.ssh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>chmod<span class="w"> </span><span class="m">0700</span><span class="w"> </span>/root/.ssh<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>ssh-keyscan<span class="w"> </span>github.com<span class="w"> </span>&gt;<span class="w"> </span>/root/.ssh/known_hosts
+
+<span class="c1"># Add the keys and set permissions</span>
+RUN<span class="w"> </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ssh_prv_key</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>/root/.ssh/id_rsa<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span><span class="nb">echo</span><span class="w"> </span><span class="s2">"</span><span class="nv">$ssh_pub_key</span><span class="s2">"</span><span class="w"> </span>&gt;<span class="w"> </span>/root/.ssh/id_rsa.pub<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/root/.ssh/id_rsa<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="se">\</span>
+<span class="w">    </span>chmod<span class="w"> </span><span class="m">600</span><span class="w"> </span>/root/.ssh/id_rsa.pub
+
+RUN<span class="w"> </span>emacs<span class="w"> </span>--daemon
+
+<span class="c1"># Set terminal colors https://stackoverflow.com/a/64585/844006</span>
+ENV<span class="w"> </span><span class="nv">TERM</span><span class="o">=</span>xterm-256color
+
+EXPOSE<span class="w"> </span><span class="m">22</span>
+CMD<span class="w"> </span><span class="o">[</span><span class="s2">"/usr/sbin/sshd"</span>,<span class="w"> </span><span class="s2">"-D"</span><span class="o">]</span>
+</pre></div>
+<p>
+To build the image use this command:
+</p>
+<div class="highlight"><pre><span></span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>&lt;image-tag&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">         </span>--build-arg<span class="w"> </span><span class="nv">ssh_prv_key</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>~/.ssh/id_rsa<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">         </span>--build-arg<span class="w"> </span><span class="nv">ssh_pub_key</span><span class="o">=</span><span class="s2">"</span><span class="k">$(</span>cat<span class="w"> </span>~/.ssh/id_rsa.pub<span class="k">)</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">         </span>--build-arg<span class="w"> </span><span class="nv">password</span><span class="o">=</span>&lt;your-password-here&gt;<span class="w"> </span><span class="se">\</span>
+<span class="w">         </span>.
+</pre></div>
+</div>
+</div>
+<div id="outline-container-orge6d0442" class="outline-2">
+<h2 id="orge6d0442">Epilogue</h2>
+<div class="outline-text-2" id="text-orge6d0442">
+<p>
+Looking back at this sort of quest of mine, I have nothing else to say than it was, overall, a fun experience.
+</p>
+
+<p>
+Sure, it also has some additional benefits that are important in my day-to-day life as a developer: I got a bit more experience in building <code>Docker</code> images and I <i>got to learn a big deal of stuff</i>. It is also worth noting that this setup did help me a lot in meeting the deadline, a fact which by itself states how much of an improvement this setup is (also taking in consideration the time I've spent to make it work).
+</p>
+
+<p>
+But the bottom line is that it was a great deal of fun involved which luckily resulted in a new tool in my shed — while working on this post, I used this setup as the default for all new Python experiments and I will probably use it for future projects as well.
+</p>
+</div>
+</div>
+<div id="outline-container-org0f770e3" class="outline-2">
+<h2 id="org0f770e3">References</h2>
+<div class="outline-text-2" id="text-org0f770e3">
+<ol class="org-ol">
+<li><a href="https://docs.docker.com/engine/examples/running_ssh_service/">Dockerize an SSH service</a></li>
+<li><a href="https://pythonspeed.com/articles/activate-virtualenv-dockerfile/">Elegantly activating a virtualenv in a Dockerfile</a></li>
+<li><a href="https://stackoverflow.com/a/42125241/844006">SO answer on using SSH keys inside Docker container</a></li>
+<li><a href="https://stackoverflow.com/a/64585/844006">Setting terminal colors in Emacs</a></li>
+</ol>
+</div>
+</div>
+<div id="outline-container-org752fb27" class="outline-2">
+<h2 id="org752fb27">Acknowledgments</h2>
+<div class="outline-text-2" id="text-org752fb27">
+<p>
+I would like to thank my colleague <a href="https://www.linkedin.com/in/ionelabarbuta/">Ionela Bărbuță</a> for proofreading this post and for the tips &amp; tricks she gave me in order to improve my writing.
+</p>
+</div>
+</div>
+    </div>
+    <aside class="postpromonav"><nav><p itemprop="keywords" class="tags">
+            <span class="tag"><a class="p-category" href="../../../categories/docker/" rel="tag">Docker</a></span>
+            <span class="tag"><a class="p-category" href="../../../categories/dockerfile/" rel="tag">Dockerfile</a></span>
+            <span class="tag"><a class="p-category" href="../../../categories/emacs/" rel="tag">Emacs</a></span>
+            <span class="tag"><a class="p-category" href="../../../categories/ide/" rel="tag">IDE</a></span>
+            <span class="tag"><a class="p-category" href="../../../categories/python/" rel="tag">Python</a></span>
+            <span class="tag"><a class="p-category" href="../../../categories/ssh/" rel="tag">ssh</a></span>
+      </p>
+
+            <div class="pager hidden-print pagination">
+
+            <span class="previous pagination-item older">
+                <a href="../declutter-the-way-of-working/" rel="prev" title="Declutter the way of working">
+                Previous post
+                </a>
+            </span>
+
+
+            <span class="next pagination-item newer">
+                <a href="../separate-tools-from-domain/" rel="next" title="Keep the tools separate from the domain of your application">
+Next post
+              </a>
+            </span>
+
+        </div>
+
+    </nav></aside><section class="comments hidden-print"><h2>Comments</h2>
+                    <div id="disqus_thread"></div>
+        <script>
+        var disqus_shortname ="rebeja",
+            disqus_url="https://rebeja.eu/posts/tech/python-ide-with-emacs-and-docker/",
+        disqus_title="Building a Python IDE with Emacs and Docker",
+        disqus_identifier="cache/posts/tech/python-ide-with-emacs-and-docker.html",
+        disqus_config = function () {
+            this.language = "en";
+        };
+        (function() {
+            var dsq = document.createElement('script'); dsq.async = true;
+            dsq.src = 'https://' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        })();
+    </script><noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a>
+</noscript>
+    <a href="https://disqus.com" class="dsq-brlink" rel="nofollow">Comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+        </section></article><script>var disqus_shortname="rebeja";(function(){var a=document.createElement("script");a.async=true;a.src="https://"+disqus_shortname+".disqus.com/count.js";(document.getElementsByTagName("head")[0]||document.getElementsByTagName("body")[0]).appendChild(a)}());</script>
+</div>
+                <script src="../../../assets/js/all-nocdn.js" type="text/javascript"></script><script>
+    baguetteBox.run('div#content', {
+        ignoreClass: 'islink',
+        captions: function(element) {
+            return element.getElementsByTagName('img')[0].alt;
+    }});
+    </script>
+</body>
+</html>

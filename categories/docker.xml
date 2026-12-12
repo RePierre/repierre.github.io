@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<?xml-stylesheet type="text/xsl" href="../assets/xml/rss.xsl" media="all"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Rebeja (Posts about Docker)</title><link>https://rebeja.eu/</link><description></description><atom:link href="https://rebeja.eu/categories/docker.xml" rel="self" type="application/rss+xml"></atom:link><language>en</language><copyright>Contents © 2026 &lt;a href="mailto:petru.rebeja@gmail.com"&gt;Petru Rebeja&lt;/a&gt; </copyright><lastBuildDate>Tue, 24 Feb 2026 17:58:29 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>Building a Python IDE with Emacs and Docker</title><link>https://rebeja.eu/posts/python-ide-with-emacs-and-docker/</link><dc:creator>Petru Rebeja</dc:creator><description>&lt;div id="outline-container-org327f678" class="outline-2"&gt;
-&lt;h2 id="org327f678"&gt;Prologue&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-org327f678"&gt;
+<?xml-stylesheet type="text/xsl" href="../assets/xml/rss.xsl" media="all"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Rebeja (Posts about Docker)</title><link>https://rebeja.eu/</link><description></description><atom:link href="https://rebeja.eu/categories/docker.xml" rel="self" type="application/rss+xml"></atom:link><language>en</language><copyright>Contents © 2026 &lt;a href="mailto:petru.rebeja@gmail.com"&gt;Petru Rebeja&lt;/a&gt; </copyright><lastBuildDate>Sat, 12 Dec 2026 18:49:58 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>Building a Python IDE with Emacs and Docker</title><link>https://rebeja.eu/posts/tech/python-ide-with-emacs-and-docker/</link><dc:creator>Petru Rebeja</dc:creator><description>&lt;div id="outline-container-orged5d0ab" class="outline-2"&gt;
+&lt;h2 id="orged5d0ab"&gt;Prologue&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-orged5d0ab"&gt;
 &lt;p&gt;
 I am a fan of &lt;a href="https://en.wikipedia.org/wiki/Windows_Subsystem_for_Linux"&gt;&lt;code&gt;Windows Subsystem for Linux&lt;/code&gt;&lt;/a&gt;. It brings the power of Linux command-line tools to Windows which is something a developer cannot dislike but that isn't the main reason I'm fond of it. I like it because it allows me to run Emacs (albeit in console mode) at its full potential.
 &lt;/p&gt;
@@ -27,13 +27,13 @@ Can't I create the same setup as in &lt;code&gt;WSL&lt;/code&gt; using &lt;code&
 &lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;
-The answer is &lt;b&gt;Yes&lt;/b&gt;. If you want to see only the final &lt;code&gt;Dockerfile&lt;/code&gt;, head directly to the &lt;a href="https://rebeja.eu/posts/python-ide-with-emacs-and-docker/#tldr"&gt;&lt;b&gt;TL;DR&lt;/b&gt;&lt;/a&gt; section. Otherwise, please read along. In any case — thanks for reading!
+The answer is &lt;b&gt;Yes&lt;/b&gt;. If you want to see only the final &lt;code&gt;Dockerfile&lt;/code&gt;, head directly to the &lt;a href="https://rebeja.eu/posts/tech/python-ide-with-emacs-and-docker/#tldr"&gt;&lt;b&gt;TL;DR&lt;/b&gt;&lt;/a&gt; section. Otherwise, please read along. In any case — thanks for reading!
 &lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org6a4b1ba" class="outline-2"&gt;
-&lt;h2 id="org6a4b1ba"&gt;How&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-org6a4b1ba"&gt;
+&lt;div id="outline-container-org2f0e213" class="outline-2"&gt;
+&lt;h2 id="org2f0e213"&gt;How&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-org2f0e213"&gt;
 &lt;p&gt;
 Since I already have been using Emacs as a Python IDE in Ubuntu Bash, replicating this setup in Docker would imply:
 &lt;/p&gt;
@@ -51,9 +51,9 @@ Luckily, Docker already has an &lt;a href="https://docs.docker.com/engine/exampl
 &lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-orgf231677" class="outline-2"&gt;
-&lt;h2 id="orgf231677"&gt;Issue #1: SSHD refuses connection&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-orgf231677"&gt;
+&lt;div id="outline-container-orgffbe8c8" class="outline-2"&gt;
+&lt;h2 id="orgffbe8c8"&gt;Issue #1: SSHD refuses connection&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-orgffbe8c8"&gt;
 &lt;p&gt;
 This one was easy — there's a typo in the example provided by Docker. I figured it out after inspecting the contents of &lt;code&gt;sshd_config&lt;/code&gt; file.
 &lt;/p&gt;
@@ -99,9 +99,9 @@ This way, the root password isn't stored in clear text and in plain-sight anymor
 &lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org4d83181" class="outline-2"&gt;
-&lt;h2 id="org4d83181"&gt;Issue #2: Activating virtual environment inside container&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-org4d83181"&gt;
+&lt;div id="outline-container-org8be8d06" class="outline-2"&gt;
+&lt;h2 id="org8be8d06"&gt;Issue #2: Activating virtual environment inside container&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-org8be8d06"&gt;
 &lt;p&gt;
 The second item of my quest was to setup and activate a Python virtual environment. This environment will be used to install all the dependencies required for the project I'm working on.
 &lt;/p&gt;
@@ -154,9 +154,9 @@ Afterwards, just install the required packages as usual.
 &lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org80f106f" class="outline-2"&gt;
-&lt;h2 id="org80f106f"&gt;Issue #3: Emacs monolithic configuration file&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-org80f106f"&gt;
+&lt;div id="outline-container-orgf324757" class="outline-2"&gt;
+&lt;h2 id="orgf324757"&gt;Issue #3: Emacs monolithic configuration file&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-orgf324757"&gt;
 &lt;p&gt;
 After setting up and activating the virtual environment, I needed to configure Emacs for python development to start working.
 &lt;/p&gt;
@@ -270,9 +270,9 @@ It does one more thing not mentioned previously: a &lt;code&gt;sed&lt;/code&gt; 
 &lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org7a5d885" class="outline-2"&gt;
-&lt;h2 id="org7a5d885"&gt;Issue #4: Using SSH keys to connect to GitHub&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-org7a5d885"&gt;
+&lt;div id="outline-container-org019d5b4" class="outline-2"&gt;
+&lt;h2 id="org019d5b4"&gt;Issue #4: Using SSH keys to connect to GitHub&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-org019d5b4"&gt;
 &lt;p&gt;
 Now that I have Emacs running on Ubuntu (albeit terminal only) I can enjoy a smooth workflow without having to wait too much for Magit or other application that took forever on Cygwin to finish.
 &lt;/p&gt;
@@ -310,9 +310,9 @@ To provide the values for the keys use &lt;code&gt;--build-arg&lt;/code&gt; para
 &lt;/pre&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org926b8c7" class="outline-2"&gt;
-&lt;h2 id="org926b8c7"&gt;Issue #5: Install Emacs packages once and done&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-org926b8c7"&gt;
+&lt;div id="outline-container-org0163fda" class="outline-2"&gt;
+&lt;h2 id="org0163fda"&gt;Issue #5: Install Emacs packages once and done&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-org0163fda"&gt;
 &lt;p&gt;
 After another build of the Docker image I started a container from it, logged in via ssh into the container, started Emacs and noticed yet another issue.
 &lt;/p&gt;
@@ -339,9 +339,9 @@ And to my great surprise, when rebuilding the image I saw the output of Emacs pa
 &lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-orgff57943" class="outline-2"&gt;
-&lt;h2 id="orgff57943"&gt;Issue #6: Terminal colors&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-orgff57943"&gt;
+&lt;div id="outline-container-org362a696" class="outline-2"&gt;
+&lt;h2 id="org362a696"&gt;Issue #6: Terminal colors&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-org362a696"&gt;
 &lt;p&gt;
 Being confident that everything should work now (it's the same setup I had on &lt;code&gt;WSL&lt;/code&gt;) I started a new container to which I mounted the GitHub repo as a volume and got cracking.
 &lt;/p&gt;
@@ -436,9 +436,9 @@ To build the image use this command:
 &lt;/pre&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org6aa7a6c" class="outline-2"&gt;
-&lt;h2 id="org6aa7a6c"&gt;Epilogue&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-org6aa7a6c"&gt;
+&lt;div id="outline-container-orge6d0442" class="outline-2"&gt;
+&lt;h2 id="orge6d0442"&gt;Epilogue&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-orge6d0442"&gt;
 &lt;p&gt;
 Looking back at this sort of quest of mine, I have nothing else to say than it was, overall, a fun experience.
 &lt;/p&gt;
@@ -452,9 +452,9 @@ But the bottom line is that it was a great deal of fun involved which luckily re
 &lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-orgd687a6f" class="outline-2"&gt;
-&lt;h2 id="orgd687a6f"&gt;References&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-orgd687a6f"&gt;
+&lt;div id="outline-container-org0f770e3" class="outline-2"&gt;
+&lt;h2 id="org0f770e3"&gt;References&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-org0f770e3"&gt;
 &lt;ol class="org-ol"&gt;
 &lt;li&gt;&lt;a href="https://docs.docker.com/engine/examples/running_ssh_service/"&gt;Dockerize an SSH service&lt;/a&gt;&lt;/li&gt;
 &lt;li&gt;&lt;a href="https://pythonspeed.com/articles/activate-virtualenv-dockerfile/"&gt;Elegantly activating a virtualenv in a Dockerfile&lt;/a&gt;&lt;/li&gt;
@@ -463,23 +463,23 @@ But the bottom line is that it was a great deal of fun involved which luckily re
 &lt;/ol&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-orgbfd59b1" class="outline-2"&gt;
-&lt;h2 id="orgbfd59b1"&gt;Acknowledgments&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-orgbfd59b1"&gt;
+&lt;div id="outline-container-org752fb27" class="outline-2"&gt;
+&lt;h2 id="org752fb27"&gt;Acknowledgments&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-org752fb27"&gt;
 &lt;p&gt;
 I would like to thank my colleague &lt;a href="https://www.linkedin.com/in/ionelabarbuta/"&gt;Ionela Bărbuță&lt;/a&gt; for proofreading this post and for the tips &amp;amp; tricks she gave me in order to improve my writing.
 &lt;/p&gt;
 &lt;/div&gt;
-&lt;/div&gt;</description><category>Docker</category><category>Dockerfile</category><category>Emacs</category><category>IDE</category><category>Python</category><category>ssh</category><guid>https://rebeja.eu/posts/python-ide-with-emacs-and-docker/</guid><pubDate>Tue, 03 Mar 2020 05:19:45 GMT</pubDate></item><item><title>Use Emacs sql-mode to connect to database on a Docker image</title><link>https://rebeja.eu/posts/use-emacs-sql-mode-to-connect-to-database-on-a-docker-image/</link><dc:creator>Petru Rebeja</dc:creator><description>&lt;p&gt;
+&lt;/div&gt;</description><category>Docker</category><category>Dockerfile</category><category>Emacs</category><category>IDE</category><category>Python</category><category>ssh</category><guid>https://rebeja.eu/posts/tech/python-ide-with-emacs-and-docker/</guid><pubDate>Tue, 03 Mar 2020 05:19:45 GMT</pubDate></item><item><title>Use Emacs sql-mode to connect to database on a Docker image</title><link>https://rebeja.eu/posts/tech/use-emacs-sql-mode-to-connect-to-database-on-a-docker-image/</link><dc:creator>Petru Rebeja</dc:creator><description>&lt;p&gt;
 While working on a project I had to load and process some resources from a MySQL database. I had a database dump and all I needed was to &lt;code&gt;sudo apt-get install mysql&lt;/code&gt; but I decided against it because that would just bloat my OS with software used only once and drain my laptop battery with the service running in the background.
 &lt;/p&gt;
 
 &lt;p&gt;
 Instead, I decided to restore the database on a Docker image for MySQL and query the data using &lt;code&gt;mysql-client&lt;/code&gt;.
 &lt;/p&gt;
-&lt;div id="outline-container-org83aeb62" class="outline-2"&gt;
-&lt;h2 id="org83aeb62"&gt;Install &lt;code&gt;mysql-client&lt;/code&gt; locally&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-org83aeb62"&gt;
+&lt;div id="outline-container-org4d2f728" class="outline-2"&gt;
+&lt;h2 id="org4d2f728"&gt;Install &lt;code&gt;mysql-client&lt;/code&gt; locally&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-org4d2f728"&gt;
 &lt;p&gt;
 This one is simple; just run:
 &lt;/p&gt;
@@ -487,9 +487,9 @@ This one is simple; just run:
 &lt;/pre&gt;&lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org4ea686e" class="outline-2"&gt;
-&lt;h2 id="org4ea686e"&gt;Install Docker on Ubuntu&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-org4ea686e"&gt;
+&lt;div id="outline-container-org85b7ef2" class="outline-2"&gt;
+&lt;h2 id="org85b7ef2"&gt;Install Docker on Ubuntu&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-org85b7ef2"&gt;
 &lt;p&gt;
 The first thing to do is to head to &lt;a href="https://docs.docker.com/engine/installation/linux/ubuntu/#install-docker"&gt;Docker documentation&lt;/a&gt; for instalation instructions which I've copied here:
 &lt;/p&gt;
@@ -529,9 +529,9 @@ Install Docker
 &lt;/ul&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org1c2f5e9" class="outline-2"&gt;
-&lt;h2 id="org1c2f5e9"&gt;Restore MySQL database to a Docker container&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-org1c2f5e9"&gt;
+&lt;div id="outline-container-org2ff25e7" class="outline-2"&gt;
+&lt;h2 id="org2ff25e7"&gt;Restore MySQL database to a Docker container&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-org2ff25e7"&gt;
 &lt;ul class="org-ul"&gt;
 &lt;li&gt;&lt;p&gt;
 Download the Docker image for &lt;code&gt;MySQL&lt;/code&gt;
@@ -562,9 +562,9 @@ Notes:
 &lt;/ul&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org997581c" class="outline-2"&gt;
-&lt;h2 id="org997581c"&gt;Connect to MySQL database running on Docker container from Emacs&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-org997581c"&gt;
+&lt;div id="outline-container-orgb29b281" class="outline-2"&gt;
+&lt;h2 id="orgb29b281"&gt;Connect to MySQL database running on Docker container from Emacs&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-orgb29b281"&gt;
 &lt;ul class="org-ul"&gt;
 &lt;li&gt;First, start the container &lt;code&gt;sudo docker start &amp;lt;container-name&amp;gt;&lt;/code&gt;&lt;/li&gt;
 &lt;li&gt;Get the IP Address of the container&lt;/li&gt;
@@ -582,4 +582,4 @@ Notes:
 That's it. Happy querying!
 &lt;/p&gt;
 &lt;/div&gt;
-&lt;/div&gt;</description><category>Docker</category><category>Emacs</category><category>sql-mode</category><guid>https://rebeja.eu/posts/use-emacs-sql-mode-to-connect-to-database-on-a-docker-image/</guid><pubDate>Tue, 20 Jun 2017 22:00:00 GMT</pubDate></item></channel></rss>
+&lt;/div&gt;</description><category>Docker</category><category>Emacs</category><category>sql-mode</category><guid>https://rebeja.eu/posts/tech/use-emacs-sql-mode-to-connect-to-database-on-a-docker-image/</guid><pubDate>Tue, 20 Jun 2017 22:00:00 GMT</pubDate></item></channel></rss>

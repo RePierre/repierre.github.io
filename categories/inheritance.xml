@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<?xml-stylesheet type="text/xsl" href="../assets/xml/rss.xsl" media="all"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Rebeja (Posts about inheritance)</title><link>https://rebeja.eu/</link><description></description><atom:link href="https://rebeja.eu/categories/inheritance.xml" rel="self" type="application/rss+xml"></atom:link><language>en</language><copyright>Contents © 2026 &lt;a href="mailto:petru.rebeja@gmail.com"&gt;Petru Rebeja&lt;/a&gt; </copyright><lastBuildDate>Tue, 24 Feb 2026 17:58:29 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>FII Practic 2016</title><link>https://rebeja.eu/posts/fii-practic-2016/</link><dc:creator>Petru Rebeja</dc:creator><description>&lt;div id="outline-container-org5476b34" class="outline-2"&gt;
-&lt;h2 id="org5476b34"&gt;Programming principles&lt;/h2&gt;
-&lt;div class="outline-text-2" id="text-org5476b34"&gt;
+<?xml-stylesheet type="text/xsl" href="../assets/xml/rss.xsl" media="all"?><rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Rebeja (Posts about inheritance)</title><link>https://rebeja.eu/</link><description></description><atom:link href="https://rebeja.eu/categories/inheritance.xml" rel="self" type="application/rss+xml"></atom:link><language>en</language><copyright>Contents © 2026 &lt;a href="mailto:petru.rebeja@gmail.com"&gt;Petru Rebeja&lt;/a&gt; </copyright><lastBuildDate>Sat, 12 Dec 2026 18:49:58 GMT</lastBuildDate><generator>Nikola (getnikola.com)</generator><docs>http://blogs.law.harvard.edu/tech/rss</docs><item><title>FII Practic 2016</title><link>https://rebeja.eu/posts/tech/fii-practic-2016/</link><dc:creator>Petru Rebeja</dc:creator><description>&lt;div id="outline-container-org1c8ebc9" class="outline-2"&gt;
+&lt;h2 id="org1c8ebc9"&gt;Programming principles&lt;/h2&gt;
+&lt;div class="outline-text-2" id="text-org1c8ebc9"&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-orga3b01a7" class="outline-3"&gt;
-&lt;h3 id="orga3b01a7"&gt;Chapter I - Object Oriented Programming&lt;/h3&gt;
-&lt;div class="outline-text-3" id="text-orga3b01a7"&gt;
+&lt;div id="outline-container-org7d25f0f" class="outline-3"&gt;
+&lt;h3 id="org7d25f0f"&gt;Chapter I - Object Oriented Programming&lt;/h3&gt;
+&lt;div class="outline-text-3" id="text-org7d25f0f"&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org6fc4d36" class="outline-4"&gt;
-&lt;h4 id="org6fc4d36"&gt;Encapsulation&lt;/h4&gt;
-&lt;div class="outline-text-4" id="text-org6fc4d36"&gt;
+&lt;div id="outline-container-orgb628ce8" class="outline-4"&gt;
+&lt;h4 id="orgb628ce8"&gt;Encapsulation&lt;/h4&gt;
+&lt;div class="outline-text-4" id="text-orgb628ce8"&gt;
 &lt;blockquote&gt;
 &lt;p&gt;
 &lt;a href="https://en.wikipedia.org/wiki/Encapsulation_%2528computer_programming%2529"&gt;Encapsulation facilitates bundling of data with the method(s) operating on that data.&lt;/a&gt;
@@ -95,9 +95,9 @@ Much better! Now we are in control and we can be sure that &lt;i&gt;every&lt;/i&
 &lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org19b18a6" class="outline-4"&gt;
-&lt;h4 id="org19b18a6"&gt;Inheritance and Polymorphism&lt;/h4&gt;
-&lt;div class="outline-text-4" id="text-org19b18a6"&gt;
+&lt;div id="outline-container-org1a7b154" class="outline-4"&gt;
+&lt;h4 id="org1a7b154"&gt;Inheritance and Polymorphism&lt;/h4&gt;
+&lt;div class="outline-text-4" id="text-org1a7b154"&gt;
 &lt;blockquote&gt;
 &lt;p&gt;
 &lt;a href="http://www.codeproject.com/Articles/22769/Introduction-to-Object-Oriented-Programming-Concep#Inheritance"&gt;Inheritance is the ability of a new class to acquire the properties of another class.&lt;/a&gt;
@@ -304,9 +304,9 @@ With this structure in place adding a new account type is as simple as adding a 
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org90fe6f0" class="outline-3"&gt;
-&lt;h3 id="org90fe6f0"&gt;Chapter II - Structure&lt;/h3&gt;
-&lt;div class="outline-text-3" id="text-org90fe6f0"&gt;
+&lt;div id="outline-container-orga005d4d" class="outline-3"&gt;
+&lt;h3 id="orga005d4d"&gt;Chapter II - Structure&lt;/h3&gt;
+&lt;div class="outline-text-3" id="text-orga005d4d"&gt;
 &lt;p&gt;
 How you structure your code is very important in software development. A good code structure promotes &lt;b&gt;low coupling and high cohesion&lt;/b&gt; which is a must for all good software.
 &lt;/p&gt;
@@ -315,9 +315,9 @@ How you structure your code is very important in software development. A good co
 Let's take a look at what &lt;b&gt;coupling&lt;/b&gt; and &lt;b&gt;cohesion&lt;/b&gt; mean.
 &lt;/p&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org840ea66" class="outline-4"&gt;
-&lt;h4 id="org840ea66"&gt;Low coupling - The case of the &lt;code&gt;Singleton&lt;/code&gt;&lt;/h4&gt;
-&lt;div class="outline-text-4" id="text-org840ea66"&gt;
+&lt;div id="outline-container-org585b457" class="outline-4"&gt;
+&lt;h4 id="org585b457"&gt;Low coupling - The case of the &lt;code&gt;Singleton&lt;/code&gt;&lt;/h4&gt;
+&lt;div class="outline-text-4" id="text-org585b457"&gt;
 &lt;blockquote&gt;
 &lt;p&gt;
 &lt;a href="https://en.wikipedia.org/wiki/Coupling_%2528computer_programming%2529"&gt;Coupling is the manner and degree of interdependence between software modules; a measure of how closely connected two routines or modules are; the strength of the relationships between modules.&lt;/a&gt;
@@ -422,9 +422,9 @@ Having such code means that not only our &lt;code&gt;Explorer&lt;/code&gt; class
 &lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-orgafddf5a" class="outline-4"&gt;
-&lt;h4 id="orgafddf5a"&gt;High cohesion - Why can't I have all code in &lt;code&gt;Program.cs&lt;/code&gt;?&lt;/h4&gt;
-&lt;div class="outline-text-4" id="text-orgafddf5a"&gt;
+&lt;div id="outline-container-org52dc051" class="outline-4"&gt;
+&lt;h4 id="org52dc051"&gt;High cohesion - Why can't I have all code in &lt;code&gt;Program.cs&lt;/code&gt;?&lt;/h4&gt;
+&lt;div class="outline-text-4" id="text-org52dc051"&gt;
 &lt;blockquote&gt;
 &lt;p&gt;
 &lt;a href="https://en.wikipedia.org/wiki/Cohesion_%2528computer_science%2529"&gt;Cohesion refers to the degree to which the elements of a module belong together.&lt;/a&gt;
@@ -465,13 +465,13 @@ Even small production applications have a lot of objects and that number keeps g
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org711d5e3" class="outline-3"&gt;
-&lt;h3 id="org711d5e3"&gt;Chapter III - SOLID code&lt;/h3&gt;
-&lt;div class="outline-text-3" id="text-org711d5e3"&gt;
+&lt;div id="outline-container-org4220ecd" class="outline-3"&gt;
+&lt;h3 id="org4220ecd"&gt;Chapter III - SOLID code&lt;/h3&gt;
+&lt;div class="outline-text-3" id="text-org4220ecd"&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-org5dfa8ff" class="outline-4"&gt;
-&lt;h4 id="org5dfa8ff"&gt;Single Responsibility Principle&lt;/h4&gt;
-&lt;div class="outline-text-4" id="text-org5dfa8ff"&gt;
+&lt;div id="outline-container-org4d725cb" class="outline-4"&gt;
+&lt;h4 id="org4d725cb"&gt;Single Responsibility Principle&lt;/h4&gt;
+&lt;div class="outline-text-4" id="text-org4d725cb"&gt;
 &lt;blockquote&gt;
 &lt;p&gt;
 &lt;a href="https://en.wikipedia.org/wiki/Single_responsibility_principle"&gt;Every module or class should have responsibility over a single part of the functionality provided by the software, and that responsibility should be entirely encapsulated by the class.&lt;/a&gt;
@@ -595,9 +595,9 @@ Much better! Each class does only one thing, namely:
 &lt;/ul&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-orgf0ffaee" class="outline-4"&gt;
-&lt;h4 id="orgf0ffaee"&gt;Open/Closed principle&lt;/h4&gt;
-&lt;div class="outline-text-4" id="text-orgf0ffaee"&gt;
+&lt;div id="outline-container-orgcfd847e" class="outline-4"&gt;
+&lt;h4 id="orgcfd847e"&gt;Open/Closed principle&lt;/h4&gt;
+&lt;div class="outline-text-4" id="text-orgcfd847e"&gt;
 &lt;blockquote&gt;
 &lt;p&gt;
 &lt;a href="https://en.wikipedia.org/wiki/Open/closed_principle"&gt;Software entities (classes, modules, functions, etc.) should be open for extension, but closed for modification&lt;/a&gt;
@@ -635,9 +635,9 @@ The code from the example above is the exact opposite of &lt;b&gt;Open/Closed pr
 &lt;/ul&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-orgaf76d7b" class="outline-4"&gt;
-&lt;h4 id="orgaf76d7b"&gt;Liskov substitution principle&lt;/h4&gt;
-&lt;div class="outline-text-4" id="text-orgaf76d7b"&gt;
+&lt;div id="outline-container-org5234d6b" class="outline-4"&gt;
+&lt;h4 id="org5234d6b"&gt;Liskov substitution principle&lt;/h4&gt;
+&lt;div class="outline-text-4" id="text-org5234d6b"&gt;
 &lt;blockquote&gt;
 &lt;p&gt;
 &lt;a href="https://en.wikipedia.org/wiki/Liskov_substitution_principle"&gt;Objects in a program should be replaceable with instances of their subtypes without altering the correctness of that program.&lt;/a&gt;
@@ -724,9 +724,9 @@ This shows that although a &lt;code&gt;Square&lt;/code&gt; may have a similar st
 &lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-orge2239d9" class="outline-4"&gt;
-&lt;h4 id="orge2239d9"&gt;Interface Segregation principle&lt;/h4&gt;
-&lt;div class="outline-text-4" id="text-orge2239d9"&gt;
+&lt;div id="outline-container-orgf3f3f01" class="outline-4"&gt;
+&lt;h4 id="orgf3f3f01"&gt;Interface Segregation principle&lt;/h4&gt;
+&lt;div class="outline-text-4" id="text-orgf3f3f01"&gt;
 &lt;blockquote&gt;
 &lt;p&gt;
 &lt;a href="https://en.wikipedia.org/wiki/Interface_segregation_principle"&gt;Many client-specific interfaces are better than one general-purpose interface.&lt;/a&gt;
@@ -831,9 +831,9 @@ If we would have to implement a simple authentication mechanism the functionalit
 &lt;/p&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;div id="outline-container-orgf3fbc97" class="outline-4"&gt;
-&lt;h4 id="orgf3fbc97"&gt;Dependency Inversion principle&lt;/h4&gt;
-&lt;div class="outline-text-4" id="text-orgf3fbc97"&gt;
+&lt;div id="outline-container-orge5bbde9" class="outline-4"&gt;
+&lt;h4 id="orge5bbde9"&gt;Dependency Inversion principle&lt;/h4&gt;
+&lt;div class="outline-text-4" id="text-orge5bbde9"&gt;
 &lt;blockquote&gt;
 &lt;p&gt;
 &lt;a href="https://en.wikipedia.org/wiki/Dependency_inversion_principle"&gt;Depend upon Abstractions. Do not depend upon concretions.&lt;/a&gt;
@@ -913,4 +913,4 @@ As an additional bonus, the semantics of the &lt;code&gt;Singleton&lt;/code&gt; 
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;/div&gt;</description><category>cohesion</category><category>coupling</category><category>encapsulation</category><category>FII Practic</category><category>inheritance</category><category>OOP principles</category><category>polymorphism</category><category>presentation</category><category>programming principles</category><category>SOLID principles</category><guid>https://rebeja.eu/posts/fii-practic-2016/</guid><pubDate>Thu, 07 Apr 2016 22:00:00 GMT</pubDate></item></channel></rss>
+&lt;/div&gt;</description><category>cohesion</category><category>coupling</category><category>encapsulation</category><category>FII Practic</category><category>inheritance</category><category>OOP principles</category><category>polymorphism</category><category>presentation</category><category>programming principles</category><category>SOLID principles</category><guid>https://rebeja.eu/posts/tech/fii-practic-2016/</guid><pubDate>Thu, 07 Apr 2016 22:00:00 GMT</pubDate></item></channel></rss>

@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html \ prefix="
+" lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebeja · Managing bibliography using Emacs Org-Mode and Org-Ref </title>
+<link href="../../../assets/css/all-nocdn.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" href="http://fonts.googleapis.com/css?family=PT+Sans:400,400italic,700|Abril+Fatface">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fork-awesome@1.1.7/css/fork-awesome.min.css" integrity="sha256-gsmEoJAws/Kd3CjuOQzLie5Q3yshhvmo7YNtBG7aaEY=" crossorigin="anonymous">
+<meta content="#5670d4" name="theme-color">
+<link rel="alternate" type="application/rss+xml" title="RSS" href="../../../rss.xml">
+<link rel="canonical" href="https://rebeja.eu/posts/tech/managing-bibliography-using-emacs-org-mode-and-org-ref/">
+<!--[if lt IE 9]><script src="../../../assets/js/html5.js"></script><![endif]--><meta name="author" content="Petru Rebeja">
+<link rel="prev" href="../adding-disqus-comments-to-ghost-blog-on-azure/" title="Adding Disqus comments to Ghost blog on Azure" type="text/html">
+<link rel="next" href="../rename-multiple-files-with-emacs-dired/" title="Rename multiple files with Emacs dired" type="text/html">
+</head>
+<body class="">
+    <a href="#content" class="sr-only sr-only-focusable">Skip to main content</a>
+    <div class="hsidebar">
+        <div class="container sidebar-sticky">
+                <nav id="menu" role="navigation" class="sidebar-nav"><a class="sidebar-nav-item" href="../../../index.html" title="Home"><i class="fa fa-home"></i>Home</a>
+            <a class="sidebar-nav-item" href="../../../archive.html" title="Archive"><i class="fa fa-folder-open"></i>Archive</a>
+            <a class="sidebar-nav-item" href="../../../categories/index.html" title="Tags"><i class="fa fa-tags"></i>Tags</a>
+            <a class="sidebar-nav-item" href="../../../pages/welcome/" title="About"><i class="fa fa-user"></i>About</a>
+            <a class="sidebar-nav-item" href="../../../tehnologii-web/" title="Teaching"><i class="fa fa-graduation-cap"></i>Teaching</a>
+            <a class="sidebar-nav-item" href="../../../pages/en-ro-dictionary-for-ai" title="EN-RO 4 AI"><i class="fa fa-book"></i>EN-RO 4 AI</a>
+            <a class="sidebar-nav-item" href="../../../rss.xml" title="RSS"><i class="fa fa-feed"></i>RSS</a>
+    
+    
+    </nav><footer id="footer"><span class="copyright">
+              Contents © 2026         <a href="mailto:petru.rebeja@gmail.com">Petru Rebeja</a> - Powered by   <a href="https://www.gnu.org/software/emacs/" rel="nofollow">GNU Emacs</a>  &amp;    <a href="https://getnikola.com" rel="nofollow">Nikola</a>         
+            </span>
+            
+            
+        </footer>
+</div>
+    </div>
+    <div class="content container" id="content">
+<article class="post-text h-entry hentry postpage" itemscope="itemscope" itemtype="http://schema.org/Article"><h1 class="post-title p-name"><a href="." class="u-url">Managing bibliography using Emacs Org-Mode and Org-Ref</a></h1>
+
+    <p class="dateline">
+      <i class="fa fa-clock-o"></i> <time class="published dt-published" datetime="2017-07-29T00:00:00+02:00" itemprop="datePublished" title="2017-07-29 00:00">2017-07-29 00:00</time>   |   <i class="fa fa-user"></i> 
+         Petru Rebeja
+      
+      
+    </p>
+    
+
+    <div class="e-content entry-content" itemprop="articleBody text">
+    <p>
+Since I've started to use Emacs more and more I started wondering whether I can use org-mode to keep a reading list/bibliography?
+</p>
+
+<p>
+A quick search led me to this <a href="http://blog.modelworks.ch/">blog post</a> where the author was presenting his setup for the same thing. However, after reading into the post I saw that the author
+uses a combination of tasks and a reading list which requires custom code to be executed and is too complex for my needs.
+</p>
+
+<p>
+All I want is a simple list that:
+</p>
+<ul class="org-ul">
+<li>should be available on multiple workstations</li>
+<li>can be built/managed with out-of-the-shelf components and without much effort</li>
+<li>should allow me to change the status of an entry.</li>
+</ul>
+<p>
+I did however liked the idea of using references to the papers being read and since I recently saw a <a href="https://www.youtube.com/watch?v=JyvpSVl4_dg">YouTube video</a> presenting <code>org-ref</code> I thought I should give it a try.
+</p>
+
+<p>
+To handle the availability part I decided to use Dropbox which is also suggested by <code>org-ref</code>.
+</p>
+<div id="outline-container-org480584f" class="outline-2">
+<h2 id="org480584f">Setup org-ref</h2>
+<div class="outline-text-2" id="text-org480584f">
+<p>
+<code>org-ref</code> is available on <a href="http://melpa.org/">Melpa</a> so to install it just type <code>M-x package-install org-ref</code>. Afterwards copy the code below to your init file and adjust the paths:
+</p>
+<div class="highlight"><pre><span></span><span class="w">  </span><span class="p">(</span><span class="nf">setq</span><span class="w"> </span><span class="nv">reftex-default-bibliography</span><span class="w"> </span><span class="o">'</span><span class="p">(</span><span class="s">"~/Dropbox/bibliography/references.bib"</span><span class="p">))</span>
+<span class="w">  </span><span class="c1">;; see org-ref for use of these variables</span>
+<span class="w">  </span><span class="p">(</span><span class="nf">setq</span><span class="w"> </span><span class="nv">org-ref-bibliography-notes</span><span class="w"> </span><span class="s">"~/Dropbox/bibliography/notes.org"</span>
+<span class="w">            </span><span class="nv">org-ref-default-bibliography</span><span class="w"> </span><span class="o">'</span><span class="p">(</span><span class="s">"~/Dropbox/bibliography/references.bib"</span><span class="p">)</span>
+<span class="w">            </span><span class="nv">org-ref-pdf-directory</span><span class="w"> </span><span class="s">"~/Dropbox/bibliography/bibtex-pdfs/"</span><span class="p">)</span>
+
+<span class="w">  </span><span class="p">(</span><span class="nf">setq</span><span class="w"> </span><span class="nv">bibtex-completion-bibliography</span><span class="w"> </span><span class="s">"~/Dropbox/bibliography/references.bib"</span>
+<span class="w">            </span><span class="nv">bibtex-completion-library-path</span><span class="w"> </span><span class="s">"~/Dropbox/bibliography/bibtex-pdfs"</span>
+<span class="w">            </span><span class="nv">bibtex-completion-notes-path</span><span class="w"> </span><span class="s">"~/Dropbox/bibliography/helm-bibtex-notes"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div id="outline-container-orga72578e" class="outline-2">
+<h2 id="orga72578e">Creating the reading list</h2>
+<div class="outline-text-2" id="text-orga72578e">
+<p>
+With <code>org-ref</code> in place, it was time to setup the reading list so I created a new file named <code>reading-list.org</code> under <code>~/Dropbox/bibliography/</code> with the following header:
+</p>
+<div class="highlight"><pre><span></span><span class="w">  </span><span class="c1">#+TITLE: Reading list</span>
+<span class="w">  </span><span class="c1">#+STATUS: "Maybe" "Pending" "Reading" "Finished" ""</span>
+<span class="w">  </span><span class="c1">#+COLUMNS: %120ITEM %STATUS</span>
+</pre></div>
+<p>
+The first line obviously defines the title of the document. The second line defines the values for status where:
+</p>
+<ul class="org-ul">
+<li>
+<code>Maybe</code> means that reading the entry is optional</li>
+<li>
+<code>Pending</code> - the entry will be read sometime after finishing the item that I'm currently reading</li>
+<li>
+<code>Reading</code> - the item currently being read</li>
+<li>
+<code>Finished</code> - the entries that are already read.</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-orgbce87a7" class="outline-2">
+<h2 id="orgbce87a7">Adding an entry to the list</h2>
+<div class="outline-text-2" id="text-orgbce87a7">
+<ul class="org-ul">
+<li>
+<p>
+Add <code>bibtex</code> entry in <code>references.bib</code> file. E.g.:
+</p>
+<div class="highlight"><pre><span></span><span class="w">    </span>@inproceedings<span class="o">{</span>le2014distributed,
+<span class="w">            </span><span class="nv">title</span><span class="o">={</span>Distributed<span class="w"> </span>representations<span class="w"> </span>of<span class="w"> </span>sentences<span class="w"> </span>and<span class="w"> </span>documents<span class="o">}</span>,
+<span class="w">            </span><span class="nv">author</span><span class="o">={</span>Le,<span class="w"> </span>Quoc<span class="w"> </span>and<span class="w"> </span>Mikolov,<span class="w"> </span>Tomas<span class="o">}</span>,
+<span class="w">            </span><span class="nv">booktitle</span><span class="o">={</span>Proceedings<span class="w"> </span>of<span class="w"> </span>the<span class="w"> </span>31st<span class="w"> </span>International<span class="w"> </span>Conference<span class="w"> </span>on<span class="w"> </span>Machine<span class="w"> </span>Learning<span class="w"> </span><span class="o">(</span>ICML-14<span class="o">)}</span>,
+<span class="w">            </span><span class="nv">pages</span><span class="o">={</span><span class="m">1188</span>--1196<span class="o">}</span>,
+<span class="w">            </span><span class="nv">year</span><span class="o">={</span><span class="m">2014</span><span class="o">}</span>
+<span class="w">    </span><span class="o">}</span>
+</pre></div>
+</li>
+<li>In the <code>reading-list.org</code> file add the title to the list using <code>M-return</code>
+</li>
+<li>Add <code>Status</code> and <code>Source</code> properties
+<ul class="org-ul">
+<li>With the cursor on the header:
+<ul class="org-ul">
+<li>Press <code>C-c C-x p</code>
+</li>
+<li>Select or write <code>Status</code>
+</li>
+<li>Press return</li>
+<li>Select the value for status (e. g. <code>Pending</code>)</li>
+<li>Press return</li>
+</ul>
+</li>
+<li>With the cursor on the header:
+<ul class="org-ul">
+<li>Press <code>C-c C-x p</code>
+</li>
+<li>Write or select <code>Source</code>
+</li>
+<li>Press return</li>
+<li>If you know the citation key (le2014distributed in the example above) then you can write directly <code>cite:le2014distributed</code>; otherwise, leave the value for <code>Source</code> empty and put the cursor after the property declaration. Then, press <code>C-c ]</code> and select the entry from the reference list.</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<p>
+Repeat the steps above and you should end up with a list like this:
+<img src="../../../images/emacs-reading-list.png" alt="nil"></p>
+</div>
+</div>
+<div id="outline-container-orgd8699e0" class="outline-2">
+<h2 id="orgd8699e0">Change the status of an entry</h2>
+<div class="outline-text-2" id="text-orgd8699e0">
+<p>
+To change the status of an entry:
+</p>
+<ul class="org-ul">
+<li>Navigate to the desired entry</li>
+<li>Repeat the steps above for setting the <code>Status</code> property and select the proper value for <code>Status</code>
+</li>
+</ul>
+</div>
+</div>
+<div id="outline-container-org76995fb" class="outline-2">
+<h2 id="org76995fb">Status overview</h2>
+<div class="outline-text-2" id="text-org76995fb">
+<p>
+After creating the list you may want to have an overview of the status for each entry. This can be achieved using <code>Org Column View</code>.
+The setup for column view is in the third line of the header
+</p>
+<div class="highlight"><pre><span></span><span class="w">  </span><span class="c1">#+COLUMNS: %120ITEM %STATUS</span>
+</pre></div>
+<p>
+which tells org-mode how to display the entries. Namely, we're defining two columns:
+</p>
+<ol class="org-ol">
+<li>
+<b>Item</b> which will display the heading on 120 characters and</li>
+<li>
+<b>Status</b> which will take as much space as needed to display the status</li>
+</ol>
+</div>
+<div id="outline-container-org85514d7" class="outline-3">
+<h3 id="org85514d7">Switching to column view</h3>
+<div class="outline-text-3" id="text-org85514d7">
+<p>
+To switch to column view, place the cursor outside the headings and press <code>C-c C-x C-c</code> (or <code>M-x org-columns</code>). The list should look like the image below:
+<img src="../../../images/emacs-reading-list-column-view.png" alt="nil">
+If your cursor was on a heading when pressing <code>C-c C-x C-c</code> (invoking <code>org-columns</code>) then the column view will be activated only for the selected heading.
+</p>
+</div>
+</div>
+<div id="outline-container-orgeb30e1e" class="outline-3">
+<h3 id="orgeb30e1e">Exiting column view</h3>
+<div class="outline-text-3" id="text-orgeb30e1e">
+<p>
+To exit column view position the cursor on a heading that is currently in column view and press <code>q</code>.
+</p>
+
+<p>
+That's it. Happy reading!
+</p>
+</div>
+</div>
+</div>
+<div id="outline-container-org1748602" class="outline-2">
+<h2 id="org1748602">References</h2>
+<div class="outline-text-2" id="text-org1748602">
+<ol class="org-ol">
+<li><a href="https://github.com/jkitchin/org-ref/blob/master/org-ref.org#start-of-content">The org-ref manual</a></li>
+<li><a href="http://blog.modelworks.ch/managing-papers-with-org-mode-and-reftex/">Managing papers with Org-Mode and RefTex</a></li>
+<li><a href="http://orgmode.org/org.html#Defining-columns">Org Manual - Defining columns</a></li>
+</ol>
+</div>
+</div>
+    </div>
+    <aside class="postpromonav"><nav><p itemprop="keywords" class="tags">
+            <span class="tag"><a class="p-category" href="../../../categories/bibliography/" rel="tag">bibliography</a></span>
+            <span class="tag"><a class="p-category" href="../../../categories/emacs/" rel="tag">Emacs</a></span>
+            <span class="tag"><a class="p-category" href="../../../categories/org-ref/" rel="tag">org-ref</a></span>
+            <span class="tag"><a class="p-category" href="../../../categories/reading-list/" rel="tag">reading list</a></span>
+      </p>
+
+            <div class="pager hidden-print pagination">
+
+            <span class="previous pagination-item older">
+                <a href="../adding-disqus-comments-to-ghost-blog-on-azure/" rel="prev" title="Adding Disqus comments to Ghost blog on Azure">
+                Previous post
+                </a>
+            </span>
+
+
+            <span class="next pagination-item newer">
+                <a href="../rename-multiple-files-with-emacs-dired/" rel="next" title="Rename multiple files with Emacs dired">
+Next post
+              </a>
+            </span>
+
+        </div>
+
+    </nav></aside><section class="comments hidden-print"><h2>Comments</h2>
+                    <div id="disqus_thread"></div>
+        <script>
+        var disqus_shortname ="rebeja",
+            disqus_url="https://rebeja.eu/posts/tech/managing-bibliography-using-emacs-org-mode-and-org-ref/",
+        disqus_title="Managing bibliography using Emacs Org-Mode and Org-Ref",
+        disqus_identifier="cache/posts/tech/managing-bibliography-using-emacs-org-mode-and-org-ref.html",
+        disqus_config = function () {
+            this.language = "en";
+        };
+        (function() {
+            var dsq = document.createElement('script'); dsq.async = true;
+            dsq.src = 'https://' + disqus_shortname + '.disqus.com/embed.js';
+            (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(dsq);
+        })();
+    </script><noscript>Please enable JavaScript to view the <a href="https://disqus.com/?ref_noscript" rel="nofollow">comments powered by Disqus.</a>
+</noscript>
+    <a href="https://disqus.com" class="dsq-brlink" rel="nofollow">Comments powered by <span class="logo-disqus">Disqus</span></a>
+
+
+        </section></article><script>var disqus_shortname="rebeja";(function(){var a=document.createElement("script");a.async=true;a.src="https://"+disqus_shortname+".disqus.com/count.js";(document.getElementsByTagName("head")[0]||document.getElementsByTagName("body")[0]).appendChild(a)}());</script>
+</div>
+                <script src="../../../assets/js/all-nocdn.js" type="text/javascript"></script><script>
+    baguetteBox.run('div#content', {
+        ignoreClass: 'islink',
+        captions: function(element) {
+            return element.getElementsByTagName('img')[0].alt;
+    }});
+    </script>
+</body>
+</html>

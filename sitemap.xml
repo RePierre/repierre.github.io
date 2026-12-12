@@ -275,11 +275,11 @@
  </url>
  <url>
   <loc>https://rebeja.eu/index-1.html</loc>
-  <lastmod>2026-02-24T17:58:00Z</lastmod>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
  </url>
  <url>
   <loc>https://rebeja.eu/index-2.html</loc>
-  <lastmod>2026-02-24T17:58:00Z</lastmod>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
  </url>
  <url>
   <loc>https://rebeja.eu/pages/en-ro-dictionary-for-ai/</loc>
@@ -287,6 +287,14 @@
  </url>
  <url>
   <loc>https://rebeja.eu/pages/welcome/</loc>
+  <lastmod>2025-03-03T19:48:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/2018-year-in-review/</loc>
+  <lastmod>2025-03-03T19:48:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/2021-year-in-review/</loc>
   <lastmod>2025-03-03T19:48:00Z</lastmod>
  </url>
  <url>
@@ -362,6 +370,90 @@
   <lastmod>2025-03-03T19:48:00Z</lastmod>
  </url>
  <url>
+  <loc>https://rebeja.eu/posts/tech/abstraction-is-not-a-principle-of-object-oriented-programming/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/adding-disqus-comments-to-ghost-blog-on-azure/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/automating-custom-workflow-in-emacs/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/declutter-the-way-of-working/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/editing-remote-files-over-ssh-with-emacs-and-tramp-mode/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/eurolan-2019/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/fii-practic-2016/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/handling-automatic-update-of-concurrency-tokens-in-entity-framework-core/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/how-i-use-emacs-to-keep-a-developer-journal/</loc>
+  <lastmod>2026-12-12T18:36:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/managing-bibliography-using-emacs-org-mode-and-org-ref/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/mediatr-handler-not-found-error-when-the-datacontext-couldnt-be-initialized/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/python-development-using-emacs-from-terminal/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/python-ide-with-emacs-and-docker/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/release-to-qa-not-production/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/rename-multiple-files-with-emacs-dired/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/separate-tools-from-domain/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/serviceactivationexception-autofacservicehostfactory/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/specialized-workers-pattern/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/the-common-pitfalls-of-orm-frameworks-rbar/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/use-emacs-sql-mode-to-connect-to-database-on-a-docker-image/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/tech/using-enums-in-c-sharp/</loc>
+  <lastmod>2026-12-12T18:49:00Z</lastmod>
+ </url>
+ <url>
   <loc>https://rebeja.eu/posts/the-common-pitfalls-of-orm-frameworks-rbar/</loc>
   <lastmod>2025-03-03T19:48:00Z</lastmod>
  </url>
@@ -371,6 +463,10 @@
  </url>
  <url>
   <loc>https://rebeja.eu/posts/using-enums-in-c-sharp/</loc>
+  <lastmod>2025-03-03T19:48:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/vae-tutorial/</loc>
   <lastmod>2025-03-03T19:48:00Z</lastmod>
  </url>
 </urlset>
