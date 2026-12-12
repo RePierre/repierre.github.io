@@ -5,7 +5,6 @@ import time
 # !! This is the configuration of Nikola. !! #
 # !!  You should edit it to your liking.  !! #
 
-
 # ! Some settings can be different in different languages.
 # ! A comment stating (translatable) is used to denote those.
 # ! There are two ways to specify a translatable setting:
@@ -13,7 +12,6 @@ import time
 # ! (b) BLOG_TITLE = {"en": "My Blog", "es": "Mi Blog"}
 # ! Option (a) is used when you don't want that setting translated.
 # ! Option (b) is used for settings that are different in different languages.
-
 
 # Data about this site
 BLOG_AUTHOR = "Petru Rebeja"  # (translatable)
@@ -135,23 +133,20 @@ TRANSLATIONS_PATTERN = '{path}.{lang}.{ext}'
 #          else they won’t be highlighted when active.
 
 NAVIGATION_LINKS = {
-    DEFAULT_LANG: (
-        ('/index.html', 'Home', 'fa fa-home'),
-        ('/archive.html', 'Archive', 'fa fa-folder-open'),
-        ('/categories/index.html', 'Tags', 'fa fa-tags'),
-        ('/pages/welcome/', 'About', 'fa fa-user'),
-        ('/tehnologii-web/', 'Teaching', 'fa fa-graduation-cap'),
-        ('/pages/en-ro-dictionary-for-ai', 'EN-RO 4 AI', 'fa fa-book'),
-        ('/rss.xml', 'RSS', 'fa fa-feed')
-    ),
+    DEFAULT_LANG:
+    (('/index.html', 'Home', 'fa fa-home'), ('/archive.html', 'Archive',
+                                             'fa fa-folder-open'),
+     ('/categories/index.html', 'Tags', 'fa fa-tags'), ('/pages/welcome/',
+                                                        'About', 'fa fa-user'),
+     ('/tehnologii-web/', 'Teaching', 'fa fa-graduation-cap'),
+     ('/pages/en-ro-dictionary-for-ai', 'EN-RO 4 AI',
+      'fa fa-book'), ('/rss.xml', 'RSS', 'fa fa-feed')),
 }
 
 # Alternative navigation links. Works the same way NAVIGATION_LINKS does,
 # although themes may not always support them. (translatable)
 # (Bootstrap 4: right-side of navbar, Bootblog 4: right side of title)
-NAVIGATION_ALT_LINKS = {
-    DEFAULT_LANG: {}
-}
+NAVIGATION_ALT_LINKS = {DEFAULT_LANG: {}}
 
 # Name of the theme to use.
 THEME = "hybrid"
@@ -232,7 +227,6 @@ PAGES = (
     ("pages/*.org", "pages", "page.tmpl"),
 )
 
-
 # Below this point, everything is optional
 
 # Post's dates are considered in UTC by default, if you want to use
@@ -293,21 +287,21 @@ TIMEZONE = "Europe/Bucharest"
 COMPILERS = {
     "rest": ('.rst', '.txt'),
     "markdown": ('.md', '.mdown', '.markdown'),
-    "textile": ('.textile',),
-    "txt2tags": ('.t2t',),
-    "bbcode": ('.bb',),
-    "wiki": ('.wiki',),
-    "ipynb": ('.ipynb',),
+    "textile": ('.textile', ),
+    "txt2tags": ('.t2t', ),
+    "bbcode": ('.bb', ),
+    "wiki": ('.wiki', ),
+    "ipynb": ('.ipynb', ),
     "html": ('.html', '.htm'),
     # PHP files are rendered the usual way (i.e. with the full templates).
     # The resulting files have .php extensions, making it possible to run
     # them without reconfiguring your server to recognize them.
-    "php": ('.php',),
+    "php": ('.php', ),
     # Pandoc detects the input from the source filename
     # but is disabled by default as it would conflict
     # with many of the others.
     # "pandoc": ('.rst', '.md', '.txt'),
-    "orgmode": ('.org',),
+    "orgmode": ('.org', ),
 }
 
 # Create by default posts in one file format?
@@ -529,7 +523,6 @@ HIDDEN_CATEGORIES = []
 #    },
 # }
 
-
 # If you do not want to display an author publicly, you can mark it as hidden.
 # The author will not be displayed on the author list page and posts.
 # Tag pages will still be generated.
@@ -542,9 +535,7 @@ HIDDEN_AUTHORS = ['Guest']
 
 # Optional HTML that displayed on “main” blog index.html files.
 # May be used for a greeting. (translatable)
-FRONT_INDEX_HEADER = {
-    DEFAULT_LANG: ''
-}
+FRONT_INDEX_HEADER = {DEFAULT_LANG: ''}
 
 # Create per-month archives instead of per-year
 # CREATE_MONTHLY_ARCHIVE = False
@@ -615,8 +606,51 @@ ATOM_FILENAME_BASE = "feed"
 # relative URL.
 #
 # If you don't need any of these, just set to []
-REDIRECTIONS = []
-
+REDIRECTIONS = [
+    ("posts/abstraction-is-not-a-principle-of-object-oriented-programming/",
+     "/posts/tech/abstraction-is-not-a-principle-of-object-oriented-programming/"
+     ),
+    ("posts/adding-disqus-comments-to-ghost-blog-on-azure/",
+     "/posts/tech/adding-disqus-comments-to-ghost-blog-on-azure/"),
+    ("posts/automating-custom-workflow-in-emacs/",
+     "/posts/tech/automating-custom-workflow-in-emacs/"),
+    ("posts/declutter-the-way-of-working/",
+     "/posts/tech/declutter-the-way-of-working/"),
+    ("posts/editing-remote-files-over-ssh-with-emacs-and-tramp-mode/",
+     "/posts/tech/editing-remote-files-over-ssh-with-emacs-and-tramp-mode/"),
+    ("posts/eurolan-2019/", "/posts/tech/eurolan-2019/"),
+    ("posts/fii-practic-2016/", "/posts/tech/fii-practic-2016/"),
+    ("posts/handling-automatic-update-of-concurrency-tokens-in-entity-framework-core/",
+     "/posts/tech/handling-automatic-update-of-concurrency-tokens-in-entity-framework-core/"
+     ),
+    ("posts/how-i-use-emacs-to-keep-a-developer-journal/",
+     "/posts/tech/how-i-use-emacs-to-keep-a-developer-journal/"),
+    ("posts/managing-bibliography-using-emacs-org-mode-and-org-ref/",
+     "/posts/tech/managing-bibliography-using-emacs-org-mode-and-org-ref/"),
+    ("posts/mediatr-handler-not-found-error-when-the-datacontext-couldnt-be-initialized/",
+     "/posts/tech/mediatr-handler-not-found-error-when-the-datacontext-couldnt-be-initialized/"
+     ),
+    ("posts/python-development-using-emacs-from-terminal/",
+     "/posts/tech/python-development-using-emacs-from-terminal/"),
+    ("posts/python-ide-with-emacs-and-docker/",
+     "/posts/tech/python-ide-with-emacs-and-docker/"),
+    ("posts/release-to-qa-not-production/",
+     "/posts/tech/release-to-qa-not-production/"),
+    ("posts/rename-multiple-files-with-emacs-dired/",
+     "/posts/tech/rename-multiple-files-with-emacs-dired/"),
+    ("posts/separate-tools-from-domain/",
+     "/posts/tech/separate-tools-from-domain/"),
+    ("posts/serviceactivationexception-autofacservicehostfactory/",
+     "/posts/tech/serviceactivationexception-autofacservicehostfactory/"),
+    ("posts/specialized-workers-pattern/",
+     "/posts/tech/specialized-workers-pattern/"),
+    ("posts/the-common-pitfalls-of-orm-frameworks-rbar/",
+     "/posts/tech/the-common-pitfalls-of-orm-frameworks-rbar/"),
+    ("posts/use-emacs-sql-mode-to-connect-to-database-on-a-docker-image/",
+     "/posts/tech/use-emacs-sql-mode-to-connect-to-database-on-a-docker-image/"
+     ),
+    ("posts/using-enums-in-c-sharp/", "/posts/tech/using-enums-in-c-sharp/"),
+]
 # Presets of commands to execute to deploy. Can be anything, for
 # example, you may use rsync:
 # "rsync -rav --delete output/ joe@my.site:/srv/www/site"
@@ -945,15 +979,12 @@ CONTENT_FOOTER = 'Contents &copy; {date}         <a href="mailto:{email}">{autho
 #          do not need formatting)
 # (translatable)
 CONTENT_FOOTER_FORMATS = {
-    DEFAULT_LANG: (
-        (),
-        {
-            "email": BLOG_EMAIL,
-            "author": BLOG_AUTHOR,
-            "date": time.gmtime().tm_year,
-            "license": LICENSE
-        }
-    )
+    DEFAULT_LANG: ((), {
+        "email": BLOG_EMAIL,
+        "author": BLOG_AUTHOR,
+        "date": time.gmtime().tm_year,
+        "license": LICENSE
+    })
 }
 
 # A simple copyright tag for inclusion in RSS feeds that works just
@@ -1073,12 +1104,14 @@ PRETTY_URLS = True
 # Note: most Nikola-specific extensions are done via the Nikola plugin system,
 #       with the MarkdownExtension class and should not be added here.
 # The default is ['fenced_code', 'codehilite']
-MARKDOWN_EXTENSIONS = ['markdown.extensions.fenced_code', 'markdown.extensions.codehilite', 'markdown.extensions.extra']
+MARKDOWN_EXTENSIONS = [
+    'markdown.extensions.fenced_code', 'markdown.extensions.codehilite',
+    'markdown.extensions.extra'
+]
 
 # Options to be passed to markdown extensions (See https://python-markdown.github.io/reference/)
 # Default is {} (no config at all)
 # MARKDOWN_EXTENSION_CONFIGS = {}
-
 
 # Extra options to pass to the pandoc command.
 # by default, it's empty, is a list of strings, for example
