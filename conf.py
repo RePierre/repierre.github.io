@@ -607,6 +607,8 @@ ATOM_FILENAME_BASE = "feed"
 #
 # If you don't need any of these, just set to []
 REDIRECTIONS = [
+    ("posts/2018-year-in-review/", "/posts/tech/2018-year-in-review/"),
+    ("posts/2021-year-in-review/", "/posts/tech/2021-year-in-review/"),
     ("posts/abstraction-is-not-a-principle-of-object-oriented-programming/",
      "/posts/tech/abstraction-is-not-a-principle-of-object-oriented-programming/"
      ),
