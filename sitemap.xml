@@ -43,7 +43,7 @@
  </url>
  <url>
   <loc>https://rebeja.eu/archive.html</loc>
-  <lastmod>2026-02-24T17:58:00Z</lastmod>
+  <lastmod>2026-12-12T19:19:00Z</lastmod>
  </url>
  <url>
   <loc>https://rebeja.eu/categories/</loc>
@@ -288,6 +288,14 @@
  <url>
   <loc>https://rebeja.eu/pages/welcome/</loc>
   <lastmod>2025-03-03T19:48:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/2018-year-in-review/</loc>
+  <lastmod>2026-12-13T18:28:00Z</lastmod>
+ </url>
+ <url>
+  <loc>https://rebeja.eu/posts/2021-year-in-review/</loc>
+  <lastmod>2026-12-13T18:33:00Z</lastmod>
  </url>
  <url>
   <loc>https://rebeja.eu/posts/abstraction-is-not-a-principle-of-object-oriented-programming/</loc>
