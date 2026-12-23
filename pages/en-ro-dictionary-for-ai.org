@@ -9,48 +9,93 @@
 .. type: text
 
 #+END_COMMENT
-Această pagină a fost creată din iniţiativa de a avea o listă de traduceri în limba română a termenilor din Inteligenţa Artificială.
+
+Această pagină a fost creată din iniţiativa de a avea o listă de
+traduceri în limba română a termenilor din Inteligenţa Artificială.
+
 * A
+:PROPERTIES:
+:CUSTOM_ID: a
+:END:
 -----
-  /Artificial Intelligence/ = Inteligență Artificială
+  /Artificial Intelligence/ = Inteligență Artificială.
+
+  /Accuracy/ = exactitate.
 -----
 * B
+:PROPERTIES:
+:CUSTOM_ID: b
+:END:
 -----
   /Biased/ = tendențios, subiectiv.
 -----
 * E
+:PROPERTIES:
+:CUSTOM_ID: e
+:END:
 -----
   /Eigenvalues (vectors)/ = valori (vectori) proprii.
 -----
 * F
+:PROPERTIES:
+:CUSTOM_ID: f
+:END:
 -----
-  /Features/ = atribute +, particularități, caracteristici, trăsături+.
+  /Features/ = atribute, particularități, caracteristici, trăsături.
 -----
 * G
+:PROPERTIES:
+:CUSTOM_ID: g
+:END:
 -----
-  /Gold corpus/ = corpus de referință
+  /Gold corpus/ = corpus de referință.
 -----
 * I
+:PROPERTIES:
+:CUSTOM_ID: i
+:END:
 -----
   /Inference network/ = reţea de inferenţă (deducţie).
 -----
 * M
+:PROPERTIES:
+:CUSTOM_ID: m
+:END:
 -----
-  /Machine Learning/ = Învățare Automată
+  /Machine Learning/ = Învățare Automată.
 -----
 * O
+:PROPERTIES:
+:CUSTOM_ID: o
+:END:
 -----
   /Outliers/ = valori extreme.
 -----
-* R
+* P
+:PROPERTIES:
+:CUSTOM_ID: p
+:END:
 -----
-  /Reinforcement Learning/ = Învăţare prin Consolidare
+  /Precision/ = precizie.
+-----
+* R
+:PROPERTIES:
+:CUSTOM_ID: r
+:END:
+-----
+  /Reinforcement Learning/ = Învăţare prin Consolidare.
 -----
 * S
+:PROPERTIES:
+:CUSTOM_ID: s
+:END:
 -----
   /Skewed/ = nesimetric.
 -----
 * T
+:PROPERTIES:
+:CUSTOM_ID: t
+:END:
 -----
   /Threshold/ = prag.
 
@@ -58,4 +103,6 @@ Această pagină a fost creată din iniţiativa de a avea o listă de traduceri 
 
 -----
 * Mulţumiri
-Mulţumesc [[https://www.facebook.com/gabihaja][Gabrielei Haja]] şi lui [[https://profs.info.uaic.ro/~mmoruz/][Alex Moruz]] pentru revizuirea acestei liste.
+
+Mulţumesc [[https://www.facebook.com/gabihaja][Gabrielei Haja]] şi lui [[https://profs.info.uaic.ro/~mmoruz/][Alex Moruz]] pentru revizuirea versiunii
+inițiale a acestei liste.
