@@ -3,7 +3,7 @@
 .. slug: the-common-pitfalls-of-orm-frameworks-rbar
 .. date: 2018-01-18 00:00:00 UTC+02:00
 .. tags: ORM, pitfalls, RBAR
-.. category:
+.. category: Tech
 .. link:
 .. description:
 .. type: text

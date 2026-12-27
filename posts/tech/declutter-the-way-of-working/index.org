@@ -3,7 +3,7 @@
 .. slug: declutter-the-way-of-working
 .. date: 2019-09-12 18:25:23 UTC+03:00
 .. tags:
-.. category:
+.. category: Tech
 .. link:
 .. description:
 .. type: text

@@ -2,8 +2,8 @@
 .. title: Don't release to Production, release to QA
 .. slug: release-to-qa-not-production
 .. date: 2022-11-29 14:14:25 UTC+02:00
-.. tags:
-.. category:
+.. tags:.
+. category: Tech
 .. link:
 .. description:
 .. type: text

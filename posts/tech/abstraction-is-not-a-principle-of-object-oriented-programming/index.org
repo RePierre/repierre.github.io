@@ -3,7 +3,7 @@
 .. slug: abstraction-is-not-a-principle-of-object-oriented-programming
 .. date: 2016-07-29 00:00:00 UTC+02:00
 .. tags: abstraction, OOP, OOP principles
-.. category:
+.. category: Tech
 .. link:
 .. description:
 .. type: text
