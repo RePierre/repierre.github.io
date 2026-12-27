@@ -39,7 +39,7 @@ To handle the availability part I decided to use Dropbox which is also suggested
   With ~org-ref~ in place, it was time to setup the reading list so I created a new file named ~reading-list.org~ under ~~/Dropbox/bibliography/~ with the following header:
   #+BEGIN_SRC sh
     ,#+TITLE: Reading list
-    ,#+STATUS: "Maybe" "Pending" "Reading" "Finished" ""
+    ,#+STATUS: "Maybe" "Pending" "Reading" "Finished"
     ,#+COLUMNS: %120ITEM %STATUS
   #+END_SRC
   The first line obviously defines the title of the document. The second line defines the values for status where:

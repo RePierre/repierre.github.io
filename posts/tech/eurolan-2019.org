@@ -3,7 +3,7 @@
 .. slug: eurolan-2019
 .. date: 2019-05-24 14:49:19 UTC+03:00
 .. tags:
-.. category:
+.. category: Tech
 .. link:
 .. description:
 .. type: text

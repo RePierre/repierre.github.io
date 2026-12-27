@@ -3,7 +3,7 @@
 .. slug: handling-automatic-update-of-concurrency-tokens-in-entity-framework-core
 .. date: 2025-06-26 08:57:09 UTC+03:00
 .. tags: c#, Entity Framework Core, concurrency, interceptor
-.. category: dotnet
+.. category: .Net
 .. link:
 .. description:
 .. type: text

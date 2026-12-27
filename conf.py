@@ -607,28 +607,19 @@ ATOM_FILENAME_BASE = "feed"
 #
 # If you don't need any of these, just set to []
 REDIRECTIONS = [
-    ("posts/2018-year-in-review/", "/posts/tech/2018-year-in-review/"),
-    ("posts/2021-year-in-review/", "/posts/tech/2021-year-in-review/"),
+    # Initial posts moved to /tech directory
     ("posts/abstraction-is-not-a-principle-of-object-oriented-programming/",
      "/posts/tech/abstraction-is-not-a-principle-of-object-oriented-programming/"
      ),
     ("posts/adding-disqus-comments-to-ghost-blog-on-azure/",
      "/posts/tech/adding-disqus-comments-to-ghost-blog-on-azure/"),
-    ("posts/automating-custom-workflow-in-emacs/",
-     "/posts/tech/automating-custom-workflow-in-emacs/"),
     ("posts/declutter-the-way-of-working/",
      "/posts/tech/declutter-the-way-of-working/"),
-    ("posts/editing-remote-files-over-ssh-with-emacs-and-tramp-mode/",
-     "/posts/tech/editing-remote-files-over-ssh-with-emacs-and-tramp-mode/"),
     ("posts/eurolan-2019/", "/posts/tech/eurolan-2019/"),
     ("posts/fii-practic-2016/", "/posts/tech/fii-practic-2016/"),
     ("posts/handling-automatic-update-of-concurrency-tokens-in-entity-framework-core/",
      "/posts/tech/handling-automatic-update-of-concurrency-tokens-in-entity-framework-core/"
      ),
-    ("posts/how-i-use-emacs-to-keep-a-developer-journal/",
-     "/posts/tech/how-i-use-emacs-to-keep-a-developer-journal/"),
-    ("posts/managing-bibliography-using-emacs-org-mode-and-org-ref/",
-     "/posts/tech/managing-bibliography-using-emacs-org-mode-and-org-ref/"),
     ("posts/mediatr-handler-not-found-error-when-the-datacontext-couldnt-be-initialized/",
      "/posts/tech/mediatr-handler-not-found-error-when-the-datacontext-couldnt-be-initialized/"
      ),
@@ -652,6 +643,34 @@ REDIRECTIONS = [
      "/posts/tech/use-emacs-sql-mode-to-connect-to-database-on-a-docker-image/"
      ),
     ("posts/using-enums-in-c-sharp/", "/posts/tech/using-enums-in-c-sharp/"),
+    # Posts separated into multiple categories
+    # Emacs posts
+    ("/posts/tech/automating-custom-workflow-in-emacs/",
+     "/posts/emacs/automating-custom-workflow-in-emacs/"),
+    ("/posts/tech/editing-remote-files-over-ssh-with-emacs-and-tramp-mode/",
+     "/posts/emacs/editing-remote-files-over-ssh-with-emacs-and-tramp-mode/"),
+    ("/posts/tech/how-i-use-emacs-to-keep-a-developer-journal/",
+     "/posts/emacs/how-i-use-emacs-to-keep-a-developer-journal/"),
+    ("/posts/tech/managing-bibliography-using-emacs-org-mode-and-org-ref/",
+     "/posts/emacs/managing-bibliography-using-emacs-org-mode-and-org-ref/"),
+    ("/posts/tech/python-development-using-emacs-from-terminal/",
+     "/posts/emacs/python-development-using-emacs-from-terminal/"),
+    ("/posts/tech/python-ide-with-emacs-and-docker/",
+     "/posts/emacs/python-ide-with-emacs-and-docker/"),
+    ("/posts/tech/rename-multiple-files-with-emacs-dired/",
+     "/posts/emacs/rename-multiple-files-with-emacs-dired/"),
+    ("/posts/tech/use-emacs-sql-mode-to-connect-to-database-on-a-docker-image/",
+     "/posts/emacs/use-emacs-sql-mode-to-connect-to-database-on-a-docker-image/"),
+    # .Net posts
+    ("/posts/tech/handling-automatic-update-of-concurrency-tokens-in-entity-framework-core/",
+     "/posts/dotnet/handling-automatic-update-of-concurrency-tokens-in-entity-framework-core/"
+     ),
+    ("/posts/tech/mediatr-handler-not-found-error-when-the-datacontext-couldnt-be-initialized/",
+     "/posts/dotnet/mediatr-handler-not-found-error-when-the-datacontext-couldnt-be-initialized/"
+     ),
+    ("/posts/tech/serviceactivationexception-autofacservicehostfactory/",
+     "/posts/dotnet/serviceactivationexception-autofacservicehostfactory/"),
+    ("/posts/tech/using-enums-in-c-sharp/", "/posts/dotnet/using-enums-in-c-sharp/"),
 ]
 # Presets of commands to execute to deploy. Can be anything, for
 # example, you may use rsync:

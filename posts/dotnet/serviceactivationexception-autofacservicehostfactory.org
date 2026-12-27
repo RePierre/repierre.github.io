@@ -3,7 +3,7 @@
 .. slug: serviceactivationexception-autofacservicehostfactory
 .. date: 2018-05-17 00:00:00 UTC+02:00
 .. tags: WCF, Service Activation, AutoFacServiceHostFactory
-.. category:
+.. category: .Net
 .. link:
 .. description:
 .. type: text

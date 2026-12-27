@@ -3,7 +3,7 @@
 .. slug: using-enums-in-c-sharp
 .. date: 2016-08-31 00:00:00 UTC+02:00
 .. tags: SOLID, c#, enums
-.. category:
+.. category: .Net
 .. link:
 .. description:
 .. type: text
